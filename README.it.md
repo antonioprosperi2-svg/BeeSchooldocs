@@ -25,6 +25,7 @@ Le lezioni vere e proprie sono nel repo [BeeSchool](https://github.com/antoniopr
 | `src/bsd-home.css`, `src/bsd-home.js` | Stili e script della pagina Welcome |
 | `src/img/` | Immagini usate dalle pagine |
 | `wp-home.html` | La pagina Welcome pronta da incollare in WordPress (un solo blocco Custom HTML) |
+| `wp-html.html` | La pagina HTML pronta da incollare in WordPress (un solo blocco Custom HTML) |
 | `assets/` | Altre immagini |
 | `README.md`, `README.it.md` | Guida per costruire e pubblicare le pagine della documentazione (inglese / italiano) |
 

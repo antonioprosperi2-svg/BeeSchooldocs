@@ -25,6 +25,7 @@ The lessons themselves live in the [BeeSchool](https://github.com/antonioprosper
 | `src/bsd-home.css`, `src/bsd-home.js` | Styles and scripts of the Welcome page |
 | `src/img/` | Images used by the pages |
 | `wp-home.html` | The Welcome page ready to paste into WordPress (one Custom HTML block) |
+| `wp-html.html` | The HTML page ready to paste into WordPress (one Custom HTML block) |
 | `assets/` | Other images |
 | `README.md`, `README.it.md` | Guide for building and publishing the docs pages (English / Italian) |
 
