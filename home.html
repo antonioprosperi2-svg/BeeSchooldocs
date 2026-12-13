@@ -1,154 +1,200 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BeeSchool — Welcome</title>
+  <title>Welcome to BeeSchool — Learn HTML, CSS and JavaScript</title>
+  <meta name="description"
+    content="Learn HTML, CSS and JavaScript by breaking and fixing real code, right in your browser. Copy a snippet, break it, then fix it with BeeSchool.">
   <link rel="stylesheet" href="src/bsd-home.css">
   <!-- Preview only: do NOT paste this into WordPress. -->
-  <style>html, body { margin: 0; background: #fffaf0; }</style>
+  <style>
+    html,
+    body {
+      margin: 0;
+      background: #fffaf0;
+    }
+  </style>
 </head>
+
 <body>
-<!-- WP START -->
-<div class="bsd-home">
+  <!--
+  WordPress SEO: do not paste this comment or the <head> tags into the Custom HTML block.
+  In the page editor / Yoast / Rank Math use:
+  Title: Welcome to BeeSchool — Learn HTML, CSS and JavaScript
+  Meta description: Learn HTML, CSS and JavaScript by breaking and fixing real code, right in your browser. Copy a snippet, break it, then fix it with BeeSchool.
+-->
+  <!-- WP START -->
+  <div class="bsd-home">
 
-  <!-- 1. Hero -->
-  <section class="bsd-home__hero" aria-labelledby="bsd-home-title">
-    <!-- Decorative bees; hidden from assistive tech -->
-    <div class="bsd-home__sky" aria-hidden="true">
-      <span class="bsd-home__bee bsd-home__bee--1">
-        <svg viewBox="0 0 48 40" width="36" height="30">
-          <ellipse class="bsd-home__wing bsd-home__wing--l" cx="12" cy="12" rx="10" ry="6" fill="#d7ecff"/>
-          <ellipse class="bsd-home__wing bsd-home__wing--r" cx="36" cy="12" rx="10" ry="6" fill="#d7ecff"/>
-          <ellipse cx="24" cy="22" rx="12" ry="11" fill="#f6c453"/>
-          <rect x="12" y="18" width="24" height="4" rx="1" fill="#4a3424"/>
-          <rect x="13" y="25" width="22" height="4" rx="1" fill="#4a3424"/>
-          <circle cx="24" cy="11" r="7" fill="#f6c453"/>
-          <circle cx="21.5" cy="10" r="1.4" fill="#4a3424"/>
-          <circle cx="26.5" cy="10" r="1.4" fill="#4a3424"/>
-          <path d="M24 33 L21 39 L27 39 Z" fill="#4a3424"/>
-        </svg>
-      </span>
-      <span class="bsd-home__bee bsd-home__bee--2">
-        <svg viewBox="0 0 48 40" width="28" height="24">
-          <ellipse class="bsd-home__wing bsd-home__wing--l" cx="12" cy="12" rx="10" ry="6" fill="#d7ecff"/>
-          <ellipse class="bsd-home__wing bsd-home__wing--r" cx="36" cy="12" rx="10" ry="6" fill="#d7ecff"/>
-          <ellipse cx="24" cy="22" rx="12" ry="11" fill="#f6c453"/>
-          <rect x="12" y="18" width="24" height="4" rx="1" fill="#4a3424"/>
-          <rect x="13" y="25" width="22" height="4" rx="1" fill="#4a3424"/>
-          <circle cx="24" cy="11" r="7" fill="#f6c453"/>
-          <circle cx="21.5" cy="10" r="1.4" fill="#4a3424"/>
-          <circle cx="26.5" cy="10" r="1.4" fill="#4a3424"/>
-          <path d="M24 33 L21 39 L27 39 Z" fill="#4a3424"/>
-        </svg>
-      </span>
-      <span class="bsd-home__bee bsd-home__bee--3">
-        <svg viewBox="0 0 48 40" width="22" height="18">
-          <ellipse class="bsd-home__wing bsd-home__wing--l" cx="12" cy="12" rx="10" ry="6" fill="#d7ecff"/>
-          <ellipse class="bsd-home__wing bsd-home__wing--r" cx="36" cy="12" rx="10" ry="6" fill="#d7ecff"/>
-          <ellipse cx="24" cy="22" rx="12" ry="11" fill="#f6c453"/>
-          <rect x="12" y="18" width="24" height="4" rx="1" fill="#4a3424"/>
-          <rect x="13" y="25" width="22" height="4" rx="1" fill="#4a3424"/>
-          <circle cx="24" cy="11" r="7" fill="#f6c453"/>
-          <circle cx="21.5" cy="10" r="1.4" fill="#4a3424"/>
-          <circle cx="26.5" cy="10" r="1.4" fill="#4a3424"/>
-          <path d="M24 33 L21 39 L27 39 Z" fill="#4a3424"/>
-        </svg>
-      </span>
-    </div>
-
-    <div class="bsd-home__hero-inner">
-      <div class="bsd-home__mascot-wrap">
-        <!-- In WordPress, replace src with the Media Library URL of this image. -->
-        <img
-          class="bsd-home__mascot"
-          src="src/img/beeschool-welcome.png"
-          width="720"
-          height="720"
-          alt="A smiling cartoon bee wearing a graduation cap and holding a diploma">
+    <!-- 0. Top bar -->
+    <header class="bsd-home__topbar">
+      <div class="bsd-home__topbar-inner">
+        <div class="bsd-home__brand">
+          <svg viewBox="0 0 48 40" width="28" height="24" aria-hidden="true" focusable="false">
+            <ellipse cx="12" cy="12" rx="10" ry="6" fill="#d7ecff" />
+            <ellipse cx="36" cy="12" rx="10" ry="6" fill="#d7ecff" />
+            <ellipse cx="24" cy="22" rx="12" ry="11" fill="#f6c453" />
+            <rect x="12" y="18" width="24" height="4" rx="1" fill="#4a3424" />
+            <rect x="13" y="25" width="22" height="4" rx="1" fill="#4a3424" />
+            <circle cx="24" cy="11" r="7" fill="#f6c453" />
+            <circle cx="21.5" cy="10" r="1.4" fill="#4a3424" />
+            <circle cx="26.5" cy="10" r="1.4" fill="#4a3424" />
+            <path d="M24 33 L21 39 L27 39 Z" fill="#4a3424" />
+          </svg>
+          <span class="bsd-home__brand-name">BeeSchool</span>
+          <span class="bsd-home__crumb">docs / Welcome</span>
+        </div>
+        <nav class="bsd-home__topnav" aria-label="BeeSchool links">
+          <a href="https://antonioprosperi2-svg.github.io/BeeSchool/" target="_blank" rel="noopener noreferrer">Lessons</a>
+          <a href="https://github.com/antonioprosperi2-svg/BeeSchool" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
       </div>
-      <div class="bsd-home__hero-copy">
-        <p class="bsd-home__eyebrow">BeeSchool docs</p>
-        <h1 id="bsd-home-title" class="bsd-home__title">Welcome to BeeSchool</h1>
-        <p class="bsd-home__lead">Learn HTML, CSS and JavaScript by breaking and fixing real code, right in your browser.</p>
-        <div class="bsd-home__actions">
-          <a class="bsd-home__btn bsd-home__btn--primary" href="https://antonioprosperi2-svg.github.io/BeeSchool/" target="_blank" rel="noopener noreferrer">Start learning</a>
-          <a class="bsd-home__btn bsd-home__btn--ghost" href="/beeschool/">Read the docs</a>
-          <a class="bsd-home__btn bsd-home__btn--text" href="https://github.com/antonioprosperi2-svg/BeeSchool" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </header>
+
+    <!-- 1. Hero -->
+    <section class="bsd-home__hero" aria-labelledby="bsd-home-title">
+      <!-- Decorative bees; hidden from assistive tech -->
+      <div class="bsd-home__sky" aria-hidden="true">
+        <span class="bsd-home__bee bsd-home__bee--1">
+          <svg viewBox="0 0 48 40" width="36" height="30">
+            <ellipse class="bsd-home__wing bsd-home__wing--l" cx="12" cy="12" rx="10" ry="6" fill="#d7ecff" />
+            <ellipse class="bsd-home__wing bsd-home__wing--r" cx="36" cy="12" rx="10" ry="6" fill="#d7ecff" />
+            <ellipse cx="24" cy="22" rx="12" ry="11" fill="#f6c453" />
+            <rect x="12" y="18" width="24" height="4" rx="1" fill="#4a3424" />
+            <rect x="13" y="25" width="22" height="4" rx="1" fill="#4a3424" />
+            <circle cx="24" cy="11" r="7" fill="#f6c453" />
+            <circle cx="21.5" cy="10" r="1.4" fill="#4a3424" />
+            <circle cx="26.5" cy="10" r="1.4" fill="#4a3424" />
+            <path d="M24 33 L21 39 L27 39 Z" fill="#4a3424" />
+          </svg>
+        </span>
+        <span class="bsd-home__bee bsd-home__bee--2">
+          <svg viewBox="0 0 48 40" width="28" height="24">
+            <ellipse class="bsd-home__wing bsd-home__wing--l" cx="12" cy="12" rx="10" ry="6" fill="#d7ecff" />
+            <ellipse class="bsd-home__wing bsd-home__wing--r" cx="36" cy="12" rx="10" ry="6" fill="#d7ecff" />
+            <ellipse cx="24" cy="22" rx="12" ry="11" fill="#f6c453" />
+            <rect x="12" y="18" width="24" height="4" rx="1" fill="#4a3424" />
+            <rect x="13" y="25" width="22" height="4" rx="1" fill="#4a3424" />
+            <circle cx="24" cy="11" r="7" fill="#f6c453" />
+            <circle cx="21.5" cy="10" r="1.4" fill="#4a3424" />
+            <circle cx="26.5" cy="10" r="1.4" fill="#4a3424" />
+            <path d="M24 33 L21 39 L27 39 Z" fill="#4a3424" />
+          </svg>
+        </span>
+        <span class="bsd-home__bee bsd-home__bee--3">
+          <svg viewBox="0 0 48 40" width="22" height="18">
+            <ellipse class="bsd-home__wing bsd-home__wing--l" cx="12" cy="12" rx="10" ry="6" fill="#d7ecff" />
+            <ellipse class="bsd-home__wing bsd-home__wing--r" cx="36" cy="12" rx="10" ry="6" fill="#d7ecff" />
+            <ellipse cx="24" cy="22" rx="12" ry="11" fill="#f6c453" />
+            <rect x="12" y="18" width="24" height="4" rx="1" fill="#4a3424" />
+            <rect x="13" y="25" width="22" height="4" rx="1" fill="#4a3424" />
+            <circle cx="24" cy="11" r="7" fill="#f6c453" />
+            <circle cx="21.5" cy="10" r="1.4" fill="#4a3424" />
+            <circle cx="26.5" cy="10" r="1.4" fill="#4a3424" />
+            <path d="M24 33 L21 39 L27 39 Z" fill="#4a3424" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="bsd-home__hero-inner">
+        <div class="bsd-home__mascot-wrap">
+          <!-- In WordPress, replace src with the Media Library URL of this image. -->
+          <img class="bsd-home__mascot"
+            src="https://beeenginejs.com/wp-content/uploads/2026/12/72a7248dc7b2fd1c7feea2256fe3fc096c5437aebf9d7cffeaea71035ed759c9-1.jpg"
+            width="720" height="720" loading="eager" fetchpriority="high" decoding="async"
+            alt="A smiling cartoon bee wearing a graduation cap and holding a diploma">
+        </div>
+        <div class="bsd-home__hero-copy">
+          <p class="bsd-home__eyebrow">BeeSchool docs</p>
+          <h1 id="bsd-home-title" class="bsd-home__title">Welcome to BeeSchool</h1>
+          <p class="bsd-home__lead">Learn HTML, CSS and JavaScript by breaking and fixing real code, right in your
+            browser.</p>
+          <div class="bsd-home__actions">
+            <a class="bsd-home__btn bsd-home__btn--primary" href="https://antonioprosperi2-svg.github.io/BeeSchool/"
+              target="_blank" rel="noopener noreferrer">Start learning</a>
+            <a class="bsd-home__btn bsd-home__btn--ghost" href="/beeschool/">Read the docs</a>
+            <a class="bsd-home__btn bsd-home__btn--text" href="https://github.com/antonioprosperi2-svg/BeeSchool"
+              target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 2. How it works -->
-  <section class="bsd-home__section" aria-labelledby="bsd-how-title">
-    <h2 id="bsd-how-title" class="bsd-home__h2">How it works</h2>
-    <div class="bsd-home__grid">
-      <article class="bsd-home__card">
-        <p class="bsd-home__emoji" aria-hidden="true">📋</p>
-        <h3 class="bsd-home__h3">Copy</h3>
-        <p>Grab a snippet from a real lesson and paste it into your browser.</p>
-      </article>
-      <article class="bsd-home__card">
-        <p class="bsd-home__emoji" aria-hidden="true">💥</p>
-        <h3 class="bsd-home__h3">Break</h3>
-        <p>Change a tag, a color, or a line of code — and watch it go wrong.</p>
-      </article>
-      <article class="bsd-home__card">
-        <p class="bsd-home__emoji" aria-hidden="true">🛠️</p>
-        <h3 class="bsd-home__h3">Fix</h3>
-        <p>Hunt the bug, repair it, and learn why it broke in the first place.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- 3. What you'll learn -->
-  <section class="bsd-home__section" aria-labelledby="bsd-learn-title">
-    <h2 id="bsd-learn-title" class="bsd-home__h2">What you’ll learn</h2>
-    <div class="bsd-home__grid">
-      <article class="bsd-home__card bsd-home__card--html">
-        <p class="bsd-home__lang">HTML</p>
-        <h3 class="bsd-home__h3">the skeleton</h3>
-        <p>HTML is the skeleton of every page: headings, buttons, lists, and structure.</p>
-      </article>
-      <article class="bsd-home__card bsd-home__card--css">
-        <p class="bsd-home__lang">CSS</p>
-        <h3 class="bsd-home__h3">the colors and layout</h3>
-        <p>CSS paints the page: colors, spacing, and how everything sits together.</p>
-      </article>
-      <article class="bsd-home__card bsd-home__card--js">
-        <p class="bsd-home__lang">JavaScript</p>
-        <h3 class="bsd-home__h3">the engine</h3>
-        <p>JavaScript is the engine: it makes buttons click, text move, and pages come alive.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- 4. Typing demo -->
-  <section class="bsd-home__section" aria-labelledby="bsd-demo-title">
-    <h2 id="bsd-demo-title" class="bsd-home__h2">Break it. Then fix it.</h2>
-    <p class="bsd-home__sr-only">A short demo types a broken button tag, finds the bug, and fixes the spelling.</p>
-    <div class="bsd-home__demo" data-bsd-demo>
-      <div class="bsd-home__code" role="img" aria-label="Code demo: a misspelled button tag is found and fixed">
-        <span class="bsd-home__prompt" aria-hidden="true">bee ~</span>
-        <pre class="bsd-home__pre"><code><span class="bsd-home__typed" data-bsd-typed></span><span class="bsd-home__cursor" data-bsd-cursor aria-hidden="true"></span></code></pre>
-        <span class="bsd-home__bug" data-bsd-bug hidden aria-hidden="true">🐞</span>
+    <!-- 2. How it works -->
+    <section class="bsd-home__section" aria-labelledby="bsd-how-title">
+      <h2 id="bsd-how-title" class="bsd-home__h2">How it works</h2>
+      <div class="bsd-home__grid">
+        <article class="bsd-home__card">
+          <p class="bsd-home__emoji" aria-hidden="true">📋</p>
+          <h3 class="bsd-home__h3">Copy</h3>
+          <p>Grab a snippet from a real lesson and paste it into your browser.</p>
+        </article>
+        <article class="bsd-home__card">
+          <p class="bsd-home__emoji" aria-hidden="true">💥</p>
+          <h3 class="bsd-home__h3">Break</h3>
+          <p>Change a tag, a color, or a line of code — and watch it go wrong.</p>
+        </article>
+        <article class="bsd-home__card">
+          <p class="bsd-home__emoji" aria-hidden="true">🛠️</p>
+          <h3 class="bsd-home__h3">Fix</h3>
+          <p>Hunt the bug, repair it, and learn why it broke in the first place.</p>
+        </article>
       </div>
-      <p class="bsd-home__ok" data-bsd-ok hidden>Fixed! 🐝</p>
-    </div>
-  </section>
+    </section>
 
-  <!-- 5. Join the hive -->
-  <section class="bsd-home__section bsd-home__section--hive" aria-labelledby="bsd-hive-title">
-    <div class="bsd-home__hive">
-      <h2 id="bsd-hive-title" class="bsd-home__h2">Join the hive</h2>
-      <p>BeeSchool grows when learners share what they find. Spotted a confusing step, a buggy example, or a better way to explain something?</p>
-      <a class="bsd-home__btn bsd-home__btn--primary" href="https://github.com/antonioprosperi2-svg/BeeSchool/issues" target="_blank" rel="noopener noreferrer">Open an issue on GitHub</a>
-    </div>
-  </section>
+    <!-- 3. What you'll learn -->
+    <section class="bsd-home__section" aria-labelledby="bsd-learn-title">
+      <h2 id="bsd-learn-title" class="bsd-home__h2">What you’ll learn</h2>
+      <div class="bsd-home__grid">
+        <article class="bsd-home__card bsd-home__card--html">
+          <p class="bsd-home__lang">HTML</p>
+          <h3 class="bsd-home__h3">the skeleton</h3>
+          <p>HTML is the skeleton of every page: headings, buttons, lists, and structure.</p>
+        </article>
+        <article class="bsd-home__card bsd-home__card--css">
+          <p class="bsd-home__lang">CSS</p>
+          <h3 class="bsd-home__h3">the colors and layout</h3>
+          <p>CSS paints the page: colors, spacing, and how everything sits together.</p>
+        </article>
+        <article class="bsd-home__card bsd-home__card--js">
+          <p class="bsd-home__lang">JavaScript</p>
+          <h3 class="bsd-home__h3">the engine</h3>
+          <p>JavaScript is the engine: it makes buttons click, text move, and pages come alive.</p>
+        </article>
+      </div>
+    </section>
 
-</div>
-<!-- WP END -->
-<script src="src/bsd-home.js"></script>
+    <!-- 4. Typing demo -->
+    <section class="bsd-home__section" aria-labelledby="bsd-demo-title">
+      <h2 id="bsd-demo-title" class="bsd-home__h2">Break it. Then fix it.</h2>
+      <p class="bsd-home__sr-only">A short demo types a broken button tag, finds the bug, and fixes the spelling.</p>
+      <div class="bsd-home__demo" data-bsd-demo>
+        <div class="bsd-home__code" role="img" aria-label="Code demo: a misspelled button tag is found and fixed">
+          <span class="bsd-home__prompt" aria-hidden="true">bee ~</span>
+          <pre
+            class="bsd-home__pre"><code><span class="bsd-home__typed" data-bsd-typed></span><span class="bsd-home__cursor" data-bsd-cursor aria-hidden="true"></span></code></pre>
+          <span class="bsd-home__bug" data-bsd-bug aria-hidden="true">🐞</span>
+        </div>
+        <p class="bsd-home__ok" data-bsd-ok aria-hidden="true">Fixed! 🐝</p>
+      </div>
+    </section>
+
+    <!-- 5. Join the hive -->
+    <section class="bsd-home__section bsd-home__section--hive" aria-labelledby="bsd-hive-title">
+      <div class="bsd-home__hive">
+        <h2 id="bsd-hive-title" class="bsd-home__h2">Join the hive</h2>
+        <p>BeeSchool grows when learners share what they find. Spotted a confusing step, a buggy example, or a better
+          way to explain something?</p>
+        <a class="bsd-home__btn bsd-home__btn--primary" href="https://github.com/antonioprosperi2-svg/BeeSchool/issues"
+          target="_blank" rel="noopener noreferrer">Open an issue on GitHub</a>
+      </div>
+    </section>
+
+  </div>
+  <!-- WP END -->
+  <script src="src/bsd-home.js"></script>
 </body>
+
 </html>

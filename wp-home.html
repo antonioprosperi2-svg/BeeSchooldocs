@@ -1,0 +1,929 @@
+<!-- BeeSchool welcome: paste this whole file into one Custom HTML block -->
+<style>
+/* BeeSchool home — all selectors scoped to .bsd-home so WordPress themes stay intact. */
+
+.bsd-home {
+  --bsd-cream: #fffaf0;
+  --bsd-honey: #f6c453;
+  --bsd-honey-deep: #d9a63a;
+  --bsd-honey-soft: #ffe9b3;
+  --bsd-brown: #4a3424;
+  --bsd-brown-soft: #6b5344;
+  --bsd-white: #ffffff;
+  --bsd-html: #e08a5a;
+  --bsd-css: #5a8fd8;
+  --bsd-js: #e2b15a;
+  --bsd-ok: #2f6b3c;
+  --bsd-shadow: 0 8px 24px rgba(74, 52, 36, 0.1);
+  --bsd-radius: 18px;
+  --bsd-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bsd-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
+  --bsd-max: 70rem;
+
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  color: var(--bsd-brown);
+  font-family: var(--bsd-font);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  background-color: var(--bsd-cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='104' viewBox='0 0 60 104'%3E%3Cpath d='M30 2l26 15v30L30 62 4 47V17z' fill='none' stroke='%23f6c453' stroke-opacity='.28' stroke-width='1.2'/%3E%3Cpath d='M0 49l26 15v30L0 109m60-60L34 64v30l26 15' fill='none' stroke='%23f6c453' stroke-opacity='.28' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: 60px 104px;
+}
+
+.bsd-home *,
+.bsd-home *::before,
+.bsd-home *::after {
+  box-sizing: border-box;
+}
+
+.bsd-home p,
+.bsd-home h1,
+.bsd-home h2,
+.bsd-home h3 {
+  margin: 0;
+}
+
+.bsd-home a {
+  color: var(--bsd-brown);
+}
+
+.bsd-home a:focus-visible,
+.bsd-home .bsd-home__btn:focus-visible {
+  outline: 3px solid var(--bsd-brown);
+  outline-offset: 3px;
+}
+
+/* Screen-reader only helper */
+.bsd-home .bsd-home__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Top bar ---------- */
+.bsd-home .bsd-home__topbar {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 2rem;
+  padding: 0.55rem 1.25rem;
+  background: var(--bsd-white);
+  border-bottom: 2px solid var(--bsd-honey);
+  box-shadow: 0 2px 10px rgba(74, 52, 36, 0.06);
+}
+
+.bsd-home .bsd-home__topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--bsd-max);
+  margin: 0 auto;
+}
+
+.bsd-home .bsd-home__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.bsd-home .bsd-home__brand svg {
+  display: block;
+  flex: none;
+}
+
+.bsd-home .bsd-home__brand-name {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.bsd-home .bsd-home__crumb {
+  color: var(--bsd-brown-soft);
+  font-size: 0.9rem;
+}
+
+.bsd-home .bsd-home__topnav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+.bsd-home .bsd-home__topnav a {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.bsd-home .bsd-home__topnav a:hover {
+  background: var(--bsd-honey-soft);
+}
+
+/* ---------- Hero ---------- */
+.bsd-home .bsd-home__hero {
+  position: relative;
+  padding: 0.5rem 1.25rem 1.5rem;
+}
+
+.bsd-home .bsd-home__sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bsd-home .bsd-home__bee {
+  position: absolute;
+  display: block;
+  animation: bsd-home-fly 22s linear infinite;
+}
+
+.bsd-home .bsd-home__bee--1 { top: 12%; left: 0; animation-duration: 20s; }
+.bsd-home .bsd-home__bee--2 { top: 48%; left: 0; animation-duration: 26s; animation-delay: -8s; }
+.bsd-home .bsd-home__bee--3 { top: 72%; left: 0; animation-duration: 18s; animation-delay: -14s; }
+
+.bsd-home .bsd-home__wing {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bsd-home-wing 0.28s ease-in-out infinite;
+}
+
+.bsd-home .bsd-home__hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 2rem;
+  align-items: center;
+  max-width: var(--bsd-max);
+  margin: 0 auto;
+}
+
+.bsd-home .bsd-home__mascot-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.bsd-home .bsd-home__mascot-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  background: radial-gradient(circle, rgba(246, 196, 83, 0.5), transparent 70%);
+  z-index: -1;
+  filter: blur(12px);
+}
+
+.bsd-home .bsd-home__mascot {
+  display: block;
+  width: min(100%, 22rem);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 720;
+  border-radius: 28px;
+  box-shadow: var(--bsd-shadow);
+  animation: bsd-home-float 4.2s ease-in-out infinite;
+}
+
+.bsd-home .bsd-home__eyebrow {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--bsd-honey-soft);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bsd-home .bsd-home__title {
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.bsd-home .bsd-home__lead {
+  margin-top: 0.85rem;
+  max-width: 36rem;
+  color: var(--bsd-brown-soft);
+  font-size: 1.15rem;
+}
+
+.bsd-home .bsd-home__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* ---------- Buttons ---------- */
+.bsd-home .bsd-home__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1.3rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.bsd-home .bsd-home__btn:hover {
+  transform: translateY(-3px);
+}
+
+.bsd-home .bsd-home__btn--primary {
+  background: var(--bsd-honey);
+  color: var(--bsd-brown);
+  box-shadow: 0 4px 0 var(--bsd-honey-deep);
+}
+
+.bsd-home .bsd-home__btn--primary:hover {
+  box-shadow: 0 7px 0 var(--bsd-honey-deep);
+}
+
+.bsd-home .bsd-home__btn--ghost {
+  background: var(--bsd-white);
+  border-color: var(--bsd-honey);
+  box-shadow: var(--bsd-shadow);
+}
+
+.bsd-home .bsd-home__btn--text {
+  background: transparent;
+  border-color: var(--bsd-brown);
+}
+
+/* ---------- Sections and cards ---------- */
+.bsd-home .bsd-home__section {
+  max-width: var(--bsd-max);
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 2.25rem;
+}
+
+.bsd-home .bsd-home__h2 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.bsd-home .bsd-home__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.bsd-home .bsd-home__card {
+  background: var(--bsd-white);
+  border-radius: var(--bsd-radius);
+  padding: 1.35rem 1.25rem 1.45rem;
+  box-shadow: var(--bsd-shadow);
+  border: 1px solid rgba(246, 196, 83, 0.35);
+  transition: opacity 0.55s ease, transform 0.55s ease, box-shadow 0.25s ease;
+}
+
+.bsd-home .bsd-home__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(74, 52, 36, 0.14);
+}
+
+/* Reveal: only once JS has added .bsd-home--js; without JS everything stays visible. */
+.bsd-home.bsd-home--js .bsd-home__card,
+.bsd-home.bsd-home--js .bsd-home__demo,
+.bsd-home.bsd-home--js .bsd-home__hive {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.bsd-home.bsd-home--js .bsd-home__card.is-visible,
+.bsd-home.bsd-home--js .bsd-home__demo.is-visible,
+.bsd-home.bsd-home--js .bsd-home__hive.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bsd-home.bsd-home--js .bsd-home__card.is-visible:hover {
+  transform: translateY(-6px);
+}
+
+.bsd-home .bsd-home__card:nth-child(2) { transition-delay: 0.08s; }
+.bsd-home .bsd-home__card:nth-child(3) { transition-delay: 0.16s; }
+
+.bsd-home .bsd-home__emoji {
+  font-size: 1.85rem;
+  line-height: 1;
+  margin-bottom: 0.55rem;
+}
+
+.bsd-home .bsd-home__h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.4rem;
+}
+
+.bsd-home .bsd-home__card p:last-child {
+  color: var(--bsd-brown-soft);
+}
+
+.bsd-home .bsd-home__lang {
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bsd-white);
+}
+
+.bsd-home .bsd-home__card--html {
+  border-top: 6px solid var(--bsd-html);
+}
+.bsd-home .bsd-home__card--html .bsd-home__lang {
+  background: var(--bsd-html);
+  color: var(--bsd-brown);
+}
+.bsd-home .bsd-home__card--html .bsd-home__h3 { color: #c56a3d; }
+
+.bsd-home .bsd-home__card--css {
+  border-top: 6px solid var(--bsd-css);
+}
+.bsd-home .bsd-home__card--css .bsd-home__lang {
+  background: #3d6eb8;
+  color: var(--bsd-white);
+}
+.bsd-home .bsd-home__card--css .bsd-home__h3 { color: #3d6eb8; }
+
+.bsd-home .bsd-home__card--js {
+  border-top: 6px solid var(--bsd-js);
+}
+.bsd-home .bsd-home__card--js .bsd-home__lang { background: var(--bsd-js); color: var(--bsd-brown); }
+.bsd-home .bsd-home__card--js .bsd-home__h3 { color: #9a6f12; }
+
+/* ---------- Typing demo (min-heights reserve space before JS; no CLS) ---------- */
+.bsd-home .bsd-home__demo {
+  max-width: 36rem;
+  min-height: 10.5rem;
+  margin: 0 auto;
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.bsd-home .bsd-home__code {
+  position: relative;
+  min-height: 6.25rem;
+  background: var(--bsd-white);
+  border: 2px solid var(--bsd-honey);
+  border-radius: var(--bsd-radius);
+  padding: 1rem 1.15rem 1.1rem;
+  box-shadow: var(--bsd-shadow);
+  font-family: var(--bsd-mono);
+}
+
+.bsd-home .bsd-home__prompt {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--bsd-honey-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bsd-home .bsd-home__pre {
+  margin: 0;
+  min-height: 2.5em;
+  font: inherit;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.bsd-home .bsd-home__typed.is-broken {
+  color: #b85c38;
+}
+
+.bsd-home .bsd-home__typed.is-fixed {
+  color: var(--bsd-ok);
+}
+
+.bsd-home .bsd-home__cursor {
+  display: inline-block;
+  width: 0.55ch;
+  height: 1.05em;
+  margin-left: 1px;
+  background: var(--bsd-brown);
+  vertical-align: text-bottom;
+  animation: bsd-home-blink 1s step-end infinite;
+}
+
+.bsd-home .bsd-home__cursor.is-off {
+  opacity: 0;
+}
+
+.bsd-home .bsd-home__bug {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.9rem;
+  font-size: 1.55rem;
+  transform: scale(0.4) rotate(-25deg);
+  opacity: 0;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.bsd-home .bsd-home__bug.is-in {
+  opacity: 1;
+  transform: scale(1) rotate(12deg);
+}
+
+.bsd-home .bsd-home__bug.is-out {
+  opacity: 0;
+  transform: translateY(-18px) scale(0.5);
+}
+
+.bsd-home .bsd-home__ok {
+  margin-top: 0.85rem;
+  min-height: 1.8em;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--bsd-ok);
+  opacity: 0;
+}
+
+.bsd-home .bsd-home__ok.is-on {
+  opacity: 1;
+}
+
+/* ---------- Join the hive ---------- */
+.bsd-home .bsd-home__section--hive {
+  padding-bottom: 3rem;
+}
+
+.bsd-home .bsd-home__hive {
+  background: var(--bsd-white);
+  border: 2px solid var(--bsd-honey);
+  border-radius: 24px;
+  padding: 1.75rem 1.4rem 1.9rem;
+  text-align: center;
+  box-shadow: var(--bsd-shadow);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.bsd-home .bsd-home__hive p {
+  max-width: 40rem;
+  margin: 0 auto 1.25rem;
+  color: var(--bsd-brown-soft);
+}
+
+/* ---------- Motion ---------- */
+@keyframes bsd-home-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes bsd-home-fly {
+  0% { transform: translate(-15vw, 8px) rotate(-8deg); }
+  35% { transform: translate(40vw, -16px) rotate(10deg); }
+  70% { transform: translate(80vw, 10px) rotate(-6deg); }
+  100% { transform: translate(115vw, -6px) rotate(8deg); }
+}
+
+@keyframes bsd-home-wing {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.55); }
+}
+
+@keyframes bsd-home-blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 700px) {
+  .bsd-home .bsd-home__hero-inner,
+  .bsd-home .bsd-home__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bsd-home .bsd-home__hero-copy {
+    text-align: center;
+  }
+
+  .bsd-home .bsd-home__lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .bsd-home .bsd-home__actions {
+    justify-content: center;
+  }
+
+  .bsd-home .bsd-home__mascot {
+    width: min(100%, 16.5rem);
+  }
+
+  .bsd-home .bsd-home__topbar {
+    padding: 0.5rem 0.9rem;
+  }
+
+  .bsd-home .bsd-home__crumb {
+    display: none;
+  }
+
+  .bsd-home .bsd-home__topnav a {
+    padding: 0.3rem 0.5rem;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .bsd-home .bsd-home__mascot,
+  .bsd-home .bsd-home__bee,
+  .bsd-home .bsd-home__wing,
+  .bsd-home .bsd-home__cursor {
+    animation: none !important;
+  }
+
+  .bsd-home .bsd-home__card,
+  .bsd-home .bsd-home__demo,
+  .bsd-home .bsd-home__hive,
+  .bsd-home .bsd-home__btn,
+  .bsd-home .bsd-home__bug {
+    transition: none !important;
+  }
+
+  .bsd-home.bsd-home--js .bsd-home__card,
+  .bsd-home.bsd-home--js .bsd-home__demo,
+  .bsd-home.bsd-home--js .bsd-home__hive {
+    opacity: 1;
+    transform: none;
+  }
+
+  .bsd-home .bsd-home__btn:hover,
+  .bsd-home .bsd-home__card:hover,
+  .bsd-home.bsd-home--js .bsd-home__card.is-visible:hover {
+    transform: none;
+  }
+}
+</style>
+<div class="bsd-home">
+
+    <!-- 0. Top bar -->
+    <header class="bsd-home__topbar">
+      <div class="bsd-home__topbar-inner">
+        <div class="bsd-home__brand">
+          <svg viewBox="0 0 48 40" width="28" height="24" aria-hidden="true" focusable="false">
+            <ellipse cx="12" cy="12" rx="10" ry="6" fill="#d7ecff" />
+            <ellipse cx="36" cy="12" rx="10" ry="6" fill="#d7ecff" />
+            <ellipse cx="24" cy="22" rx="12" ry="11" fill="#f6c453" />
+            <rect x="12" y="18" width="24" height="4" rx="1" fill="#4a3424" />
+            <rect x="13" y="25" width="22" height="4" rx="1" fill="#4a3424" />
+            <circle cx="24" cy="11" r="7" fill="#f6c453" />
+            <circle cx="21.5" cy="10" r="1.4" fill="#4a3424" />
+            <circle cx="26.5" cy="10" r="1.4" fill="#4a3424" />
+            <path d="M24 33 L21 39 L27 39 Z" fill="#4a3424" />
+          </svg>
+          <span class="bsd-home__brand-name">BeeSchool</span>
+          <span class="bsd-home__crumb">docs / Welcome</span>
+        </div>
+        <nav class="bsd-home__topnav" aria-label="BeeSchool links">
+          <a href="https://antonioprosperi2-svg.github.io/BeeSchool/" target="_blank" rel="noopener noreferrer">Lessons</a>
+          <a href="https://github.com/antonioprosperi2-svg/BeeSchool" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 1. Hero -->
+    <section class="bsd-home__hero" aria-labelledby="bsd-home-title">
+      <!-- Decorative bees; hidden from assistive tech -->
+      <div class="bsd-home__sky" aria-hidden="true">
+        <span class="bsd-home__bee bsd-home__bee--1">
+          <svg viewBox="0 0 48 40" width="36" height="30">
+            <ellipse class="bsd-home__wing bsd-home__wing--l" cx="12" cy="12" rx="10" ry="6" fill="#d7ecff" />
+            <ellipse class="bsd-home__wing bsd-home__wing--r" cx="36" cy="12" rx="10" ry="6" fill="#d7ecff" />
+            <ellipse cx="24" cy="22" rx="12" ry="11" fill="#f6c453" />
+            <rect x="12" y="18" width="24" height="4" rx="1" fill="#4a3424" />
+            <rect x="13" y="25" width="22" height="4" rx="1" fill="#4a3424" />
+            <circle cx="24" cy="11" r="7" fill="#f6c453" />
+            <circle cx="21.5" cy="10" r="1.4" fill="#4a3424" />
+            <circle cx="26.5" cy="10" r="1.4" fill="#4a3424" />
+            <path d="M24 33 L21 39 L27 39 Z" fill="#4a3424" />
+          </svg>
+        </span>
+        <span class="bsd-home__bee bsd-home__bee--2">
+          <svg viewBox="0 0 48 40" width="28" height="24">
+            <ellipse class="bsd-home__wing bsd-home__wing--l" cx="12" cy="12" rx="10" ry="6" fill="#d7ecff" />
+            <ellipse class="bsd-home__wing bsd-home__wing--r" cx="36" cy="12" rx="10" ry="6" fill="#d7ecff" />
+            <ellipse cx="24" cy="22" rx="12" ry="11" fill="#f6c453" />
+            <rect x="12" y="18" width="24" height="4" rx="1" fill="#4a3424" />
+            <rect x="13" y="25" width="22" height="4" rx="1" fill="#4a3424" />
+            <circle cx="24" cy="11" r="7" fill="#f6c453" />
+            <circle cx="21.5" cy="10" r="1.4" fill="#4a3424" />
+            <circle cx="26.5" cy="10" r="1.4" fill="#4a3424" />
+            <path d="M24 33 L21 39 L27 39 Z" fill="#4a3424" />
+          </svg>
+        </span>
+        <span class="bsd-home__bee bsd-home__bee--3">
+          <svg viewBox="0 0 48 40" width="22" height="18">
+            <ellipse class="bsd-home__wing bsd-home__wing--l" cx="12" cy="12" rx="10" ry="6" fill="#d7ecff" />
+            <ellipse class="bsd-home__wing bsd-home__wing--r" cx="36" cy="12" rx="10" ry="6" fill="#d7ecff" />
+            <ellipse cx="24" cy="22" rx="12" ry="11" fill="#f6c453" />
+            <rect x="12" y="18" width="24" height="4" rx="1" fill="#4a3424" />
+            <rect x="13" y="25" width="22" height="4" rx="1" fill="#4a3424" />
+            <circle cx="24" cy="11" r="7" fill="#f6c453" />
+            <circle cx="21.5" cy="10" r="1.4" fill="#4a3424" />
+            <circle cx="26.5" cy="10" r="1.4" fill="#4a3424" />
+            <path d="M24 33 L21 39 L27 39 Z" fill="#4a3424" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="bsd-home__hero-inner">
+        <div class="bsd-home__mascot-wrap">
+          <!-- In WordPress, replace src with the Media Library URL of this image. -->
+          <img class="bsd-home__mascot"
+            src="https://beeenginejs.com/wp-content/uploads/2026/12/72a7248dc7b2fd1c7feea2256fe3fc096c5437aebf9d7cffeaea71035ed759c9-1.jpg"
+            width="720" height="720" loading="eager" fetchpriority="high" decoding="async"
+            alt="A smiling cartoon bee wearing a graduation cap and holding a diploma">
+        </div>
+        <div class="bsd-home__hero-copy">
+          <p class="bsd-home__eyebrow">BeeSchool docs</p>
+          <h1 id="bsd-home-title" class="bsd-home__title">Welcome to BeeSchool</h1>
+          <p class="bsd-home__lead">Learn HTML, CSS and JavaScript by breaking and fixing real code, right in your
+            browser.</p>
+          <div class="bsd-home__actions">
+            <a class="bsd-home__btn bsd-home__btn--primary" href="https://antonioprosperi2-svg.github.io/BeeSchool/"
+              target="_blank" rel="noopener noreferrer">Start learning</a>
+            <a class="bsd-home__btn bsd-home__btn--ghost" href="/beeschool/">Read the docs</a>
+            <a class="bsd-home__btn bsd-home__btn--text" href="https://github.com/antonioprosperi2-svg/BeeSchool"
+              target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. How it works -->
+    <section class="bsd-home__section" aria-labelledby="bsd-how-title">
+      <h2 id="bsd-how-title" class="bsd-home__h2">How it works</h2>
+      <div class="bsd-home__grid">
+        <article class="bsd-home__card">
+          <p class="bsd-home__emoji" aria-hidden="true">📋</p>
+          <h3 class="bsd-home__h3">Copy</h3>
+          <p>Grab a snippet from a real lesson and paste it into your browser.</p>
+        </article>
+        <article class="bsd-home__card">
+          <p class="bsd-home__emoji" aria-hidden="true">💥</p>
+          <h3 class="bsd-home__h3">Break</h3>
+          <p>Change a tag, a color, or a line of code — and watch it go wrong.</p>
+        </article>
+        <article class="bsd-home__card">
+          <p class="bsd-home__emoji" aria-hidden="true">🛠️</p>
+          <h3 class="bsd-home__h3">Fix</h3>
+          <p>Hunt the bug, repair it, and learn why it broke in the first place.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. What you'll learn -->
+    <section class="bsd-home__section" aria-labelledby="bsd-learn-title">
+      <h2 id="bsd-learn-title" class="bsd-home__h2">What you’ll learn</h2>
+      <div class="bsd-home__grid">
+        <article class="bsd-home__card bsd-home__card--html">
+          <p class="bsd-home__lang">HTML</p>
+          <h3 class="bsd-home__h3">the skeleton</h3>
+          <p>HTML is the skeleton of every page: headings, buttons, lists, and structure.</p>
+        </article>
+        <article class="bsd-home__card bsd-home__card--css">
+          <p class="bsd-home__lang">CSS</p>
+          <h3 class="bsd-home__h3">the colors and layout</h3>
+          <p>CSS paints the page: colors, spacing, and how everything sits together.</p>
+        </article>
+        <article class="bsd-home__card bsd-home__card--js">
+          <p class="bsd-home__lang">JavaScript</p>
+          <h3 class="bsd-home__h3">the engine</h3>
+          <p>JavaScript is the engine: it makes buttons click, text move, and pages come alive.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Typing demo -->
+    <section class="bsd-home__section" aria-labelledby="bsd-demo-title">
+      <h2 id="bsd-demo-title" class="bsd-home__h2">Break it. Then fix it.</h2>
+      <p class="bsd-home__sr-only">A short demo types a broken button tag, finds the bug, and fixes the spelling.</p>
+      <div class="bsd-home__demo" data-bsd-demo>
+        <div class="bsd-home__code" role="img" aria-label="Code demo: a misspelled button tag is found and fixed">
+          <span class="bsd-home__prompt" aria-hidden="true">bee ~</span>
+          <pre
+            class="bsd-home__pre"><code><span class="bsd-home__typed" data-bsd-typed></span><span class="bsd-home__cursor" data-bsd-cursor aria-hidden="true"></span></code></pre>
+          <span class="bsd-home__bug" data-bsd-bug aria-hidden="true">🐞</span>
+        </div>
+        <p class="bsd-home__ok" data-bsd-ok aria-hidden="true">Fixed! 🐝</p>
+      </div>
+    </section>
+
+    <!-- 5. Join the hive -->
+    <section class="bsd-home__section bsd-home__section--hive" aria-labelledby="bsd-hive-title">
+      <div class="bsd-home__hive">
+        <h2 id="bsd-hive-title" class="bsd-home__h2">Join the hive</h2>
+        <p>BeeSchool grows when learners share what they find. Spotted a confusing step, a buggy example, or a better
+          way to explain something?</p>
+        <a class="bsd-home__btn bsd-home__btn--primary" href="https://github.com/antonioprosperi2-svg/BeeSchool/issues"
+          target="_blank" rel="noopener noreferrer">Open an issue on GitHub</a>
+      </div>
+    </section>
+
+  </div>
+<script>
+/* BeeSchool home: IIFE, no globals. Runs only if .bsd-home is on the page.
+   Keep this file free of ampersands and angle brackets: WordPress encodes them
+   inside inline scripts (Custom HTML block) and the whole script breaks. */
+(function () {
+  "use strict";
+
+  var LT = String.fromCharCode(60);
+  var GT = String.fromCharCode(62);
+
+  function each(list, fn) {
+    Array.prototype.forEach.call(list, fn);
+  }
+
+  function init() {
+    var root = document.querySelector(".bsd-home");
+    if (!root) return;
+
+    // Reveal styles in the CSS only apply once this class is present.
+    root.classList.add("bsd-home--js");
+
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var revealEls = root.querySelectorAll(".bsd-home__card, .bsd-home__demo, .bsd-home__hive");
+
+    function show(el) {
+      el.classList.add("is-visible");
+    }
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      each(revealEls, show);
+    } else {
+      var io = new IntersectionObserver(
+        function (entries) {
+          each(entries, function (entry) {
+            if (entry.isIntersecting) {
+              show(entry.target);
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.18, rootMargin: "0px 0px -24px 0px" }
+      );
+      each(revealEls, function (el) {
+        io.observe(el);
+      });
+    }
+
+    runDemo(root, reduceMotion);
+  }
+
+  function runDemo(root, reduceMotion) {
+    var box = root.querySelector("[data-bsd-demo]");
+    if (!box) return;
+
+    var typed = box.querySelector("[data-bsd-typed]");
+    var cursor = box.querySelector("[data-bsd-cursor]");
+    var bug = box.querySelector("[data-bsd-bug]");
+    var ok = box.querySelector("[data-bsd-ok]");
+    var broken = LT + "buton" + GT + "Click" + LT + "/buton" + GT;
+    var fixed = LT + "button" + GT + "Click" + LT + "/button" + GT;
+    var timers = [];
+    var started = false;
+
+    function later(fn, ms) {
+      timers.push(window.setTimeout(fn, ms));
+    }
+
+    function clearTimers() {
+      each(timers, function (t) {
+        window.clearTimeout(t);
+      });
+      timers = [];
+    }
+
+    function setOk(on) {
+      if (!ok) return;
+      ok.classList.toggle("is-on", on);
+      ok.setAttribute("aria-hidden", on ? "false" : "true");
+    }
+
+    function showFixed() {
+      typed.textContent = fixed;
+      typed.classList.remove("is-broken");
+      typed.classList.add("is-fixed");
+      if (cursor) cursor.classList.add("is-off");
+      if (bug) bug.classList.remove("is-in", "is-out");
+      setOk(true);
+    }
+
+    function resetFrame() {
+      typed.textContent = "";
+      typed.classList.remove("is-broken", "is-fixed");
+      if (cursor) cursor.classList.remove("is-off");
+      if (bug) bug.classList.remove("is-in", "is-out");
+      setOk(false);
+    }
+
+    function play() {
+      clearTimers();
+      resetFrame();
+
+      function typeNext() {
+        var current = typed.textContent;
+        if (current !== broken) {
+          typed.textContent = broken.slice(0, current.length + 1);
+          later(typeNext, 70);
+        } else {
+          typed.classList.add("is-broken");
+          later(showBug, 450);
+        }
+      }
+
+      function showBug() {
+        if (!bug) return later(doFix, 0);
+        bug.classList.remove("is-out");
+        later(function () {
+          bug.classList.add("is-in");
+        }, 20);
+        later(doFix, 800);
+      }
+
+      function doFix() {
+        typed.textContent = fixed;
+        typed.classList.remove("is-broken");
+        typed.classList.add("is-fixed");
+        if (cursor) cursor.classList.add("is-off");
+        if (bug) {
+          bug.classList.remove("is-in");
+          bug.classList.add("is-out");
+        }
+        setOk(true);
+        later(play, 3600);
+      }
+
+      later(typeNext, 70);
+    }
+
+    if (reduceMotion) {
+      showFixed();
+      return;
+    }
+
+    function startWhenVisible() {
+      if (started) return;
+      started = true;
+      play();
+    }
+
+    if ("IntersectionObserver" in window) {
+      var demoIo = new IntersectionObserver(
+        function (entries) {
+          if (entries[0]) {
+            if (entries[0].isIntersecting) {
+              startWhenVisible();
+              demoIo.disconnect();
+            }
+          }
+        },
+        { threshold: 0.4 }
+      );
+      demoIo.observe(box);
+    } else {
+      startWhenVisible();
+    }
+  }
+
+  // The script sits right after the markup, so run now to avoid a flash of hidden cards.
+  if (document.querySelector(".bsd-home")) {
+    init();
+  } else {
+    document.addEventListener("DOMContentLoaded", init);
+  }
+})();
+</script>

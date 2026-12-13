@@ -67,10 +67,73 @@
   border: 0;
 }
 
+/* ---------- Top bar ---------- */
+.bsd-home .bsd-home__topbar {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 2rem;
+  padding: 0.55rem 1.25rem;
+  background: var(--bsd-white);
+  border-bottom: 2px solid var(--bsd-honey);
+  box-shadow: 0 2px 10px rgba(74, 52, 36, 0.06);
+}
+
+.bsd-home .bsd-home__topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--bsd-max);
+  margin: 0 auto;
+}
+
+.bsd-home .bsd-home__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.bsd-home .bsd-home__brand svg {
+  display: block;
+  flex: none;
+}
+
+.bsd-home .bsd-home__brand-name {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.bsd-home .bsd-home__crumb {
+  color: var(--bsd-brown-soft);
+  font-size: 0.9rem;
+}
+
+.bsd-home .bsd-home__topnav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+.bsd-home .bsd-home__topnav a {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.bsd-home .bsd-home__topnav a:hover {
+  background: var(--bsd-honey-soft);
+}
+
 /* ---------- Hero ---------- */
 .bsd-home .bsd-home__hero {
   position: relative;
-  padding: 2.5rem 1.25rem 1.5rem;
+  padding: 0.5rem 1.25rem 1.5rem;
 }
 
 .bsd-home .bsd-home__sky {
@@ -126,7 +189,9 @@
 .bsd-home .bsd-home__mascot {
   display: block;
   width: min(100%, 22rem);
+  max-width: 100%;
   height: auto;
+  aspect-ratio: 720 / 720;
   border-radius: 28px;
   box-shadow: var(--bsd-shadow);
   animation: bsd-home-float 4.2s ease-in-out infinite;
@@ -205,7 +270,7 @@
   border-color: var(--bsd-brown);
 }
 
-/* ---------- Sections & cards ---------- */
+/* ---------- Sections and cards ---------- */
 .bsd-home .bsd-home__section {
   max-width: var(--bsd-max);
   margin: 0 auto;
@@ -231,19 +296,31 @@
   padding: 1.35rem 1.25rem 1.45rem;
   box-shadow: var(--bsd-shadow);
   border: 1px solid rgba(246, 196, 83, 0.35);
-  opacity: 0;
-  transform: translateY(18px);
   transition: opacity 0.55s ease, transform 0.55s ease, box-shadow 0.25s ease;
 }
 
-.bsd-home .bsd-home__card.is-visible {
+.bsd-home .bsd-home__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(74, 52, 36, 0.14);
+}
+
+/* Reveal: only once JS has added .bsd-home--js; without JS everything stays visible. */
+.bsd-home.bsd-home--js .bsd-home__card,
+.bsd-home.bsd-home--js .bsd-home__demo,
+.bsd-home.bsd-home--js .bsd-home__hive {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.bsd-home.bsd-home--js .bsd-home__card.is-visible,
+.bsd-home.bsd-home--js .bsd-home__demo.is-visible,
+.bsd-home.bsd-home--js .bsd-home__hive.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-.bsd-home .bsd-home__card.is-visible:hover {
+.bsd-home.bsd-home--js .bsd-home__card.is-visible:hover {
   transform: translateY(-6px);
-  box-shadow: 0 14px 32px rgba(74, 52, 36, 0.14);
 }
 
 .bsd-home .bsd-home__card:nth-child(2) { transition-delay: 0.08s; }
@@ -300,22 +377,17 @@
 .bsd-home .bsd-home__card--js .bsd-home__lang { background: var(--bsd-js); color: var(--bsd-brown); }
 .bsd-home .bsd-home__card--js .bsd-home__h3 { color: #9a6f12; }
 
-/* ---------- Typing demo ---------- */
+/* ---------- Typing demo (min-heights reserve space before JS; no CLS) ---------- */
 .bsd-home .bsd-home__demo {
   max-width: 36rem;
+  min-height: 10.5rem;
   margin: 0 auto;
-  opacity: 0;
-  transform: translateY(18px);
   transition: opacity 0.55s ease, transform 0.55s ease;
-}
-
-.bsd-home .bsd-home__demo.is-visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .bsd-home .bsd-home__code {
   position: relative;
+  min-height: 6.25rem;
   background: var(--bsd-white);
   border: 2px solid var(--bsd-honey);
   border-radius: var(--bsd-radius);
@@ -336,8 +408,10 @@
 
 .bsd-home .bsd-home__pre {
   margin: 0;
+  min-height: 2.5em;
   font: inherit;
   font-size: 1.05rem;
+  line-height: 1.5;
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -361,7 +435,7 @@
 }
 
 .bsd-home .bsd-home__cursor.is-off {
-  display: none;
+  opacity: 0;
 }
 
 .bsd-home .bsd-home__bug {
@@ -386,10 +460,17 @@
 
 .bsd-home .bsd-home__ok {
   margin-top: 0.85rem;
+  min-height: 1.8em;
   text-align: center;
   font-weight: 800;
   font-size: 1.15rem;
+  line-height: 1.5;
   color: var(--bsd-ok);
+  opacity: 0;
+}
+
+.bsd-home .bsd-home__ok.is-on {
+  opacity: 1;
 }
 
 /* ---------- Join the hive ---------- */
@@ -404,14 +485,7 @@
   padding: 1.75rem 1.4rem 1.9rem;
   text-align: center;
   box-shadow: var(--bsd-shadow);
-  opacity: 0;
-  transform: translateY(18px);
   transition: opacity 0.55s ease, transform 0.55s ease;
-}
-
-.bsd-home .bsd-home__hive.is-visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .bsd-home .bsd-home__hive p {
@@ -465,6 +539,18 @@
   .bsd-home .bsd-home__mascot {
     width: min(100%, 16.5rem);
   }
+
+  .bsd-home .bsd-home__topbar {
+    padding: 0.5rem 0.9rem;
+  }
+
+  .bsd-home .bsd-home__crumb {
+    display: none;
+  }
+
+  .bsd-home .bsd-home__topnav a {
+    padding: 0.3rem 0.5rem;
+  }
 }
 
 /* ---------- Reduced motion ---------- */
@@ -484,15 +570,16 @@
     transition: none !important;
   }
 
-  .bsd-home .bsd-home__card,
-  .bsd-home .bsd-home__demo,
-  .bsd-home .bsd-home__hive {
+  .bsd-home.bsd-home--js .bsd-home__card,
+  .bsd-home.bsd-home--js .bsd-home__demo,
+  .bsd-home.bsd-home--js .bsd-home__hive {
     opacity: 1;
     transform: none;
   }
 
   .bsd-home .bsd-home__btn:hover,
-  .bsd-home .bsd-home__card.is-visible:hover {
+  .bsd-home .bsd-home__card:hover,
+  .bsd-home.bsd-home--js .bsd-home__card.is-visible:hover {
     transform: none;
   }
 }
