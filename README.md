@@ -1,40 +1,39 @@
-# 🐝 BeeSchooldocs
+[🇮🇹 Italiano](README.it.md)
 
-The documentation site of **[BeeSchool](https://github.com/antonioprosperi2-svg/BeeSchool)**, a hands-on learning site for beginners and young developers: you copy small examples, run them, break them on purpose, and then fix them to understand what really happens.
+# 🐝 BeeSchool Docs
 
-👉 **Read the docs online:** [beeenginejs.com/beeschool/welcome](https://beeenginejs.com/beeschool/welcome/)
+**Learn to code by breaking things.**
 
-## What the docs do now
+BeeSchool is a free, hands-on place for beginners and young developers. Every lesson is a small example you can copy, run, break on purpose and fix, so you understand what each piece of code really does.
 
-For now the docs have **one page**, the *Welcome* page. It introduces BeeSchool:
+👉 **Start here:** [beeenginejs.com/beeschool/welcome](https://beeenginejs.com/beeschool/welcome/)
 
-- **How it works:** Copy, Break, Fix.
-- **What you'll learn:** HTML (the skeleton), CSS (the colors and layout), JavaScript (the engine).
-- **Break it. Then fix it.:** a short typing demo where a misspelled button tag is found and fixed.
-- **Join the hive:** an invitation to report confusing steps or buggy examples by opening an issue on GitHub.
+## How it works
 
-Buttons on the page lead to the BeeSchool lessons and to the BeeSchool GitHub repo.
+1. **Copy** a small snippet.
+2. **Break** it: change one thing on purpose.
+3. **Fix** it and see why it works.
 
-The lessons themselves live in the [BeeSchool](https://github.com/antonioprosperi2-svg/BeeSchool) repo and run at [antonioprosperi2-svg.github.io/BeeSchool](https://antonioprosperi2-svg.github.io/BeeSchool/).
+No setup, no installs: open the page, copy the code, try it.
 
-## Repository structure
+## What you can learn
 
-| Path | What it is |
-|---|---|
-| `home.html` | Local preview of the Welcome page |
-| `src/bsd-home.css`, `src/bsd-home.js` | Styles and scripts of the Welcome page |
-| `src/img/` | Images used by the pages |
-| `wp-home.html` | The Welcome page ready to paste into WordPress (one Custom HTML block) |
-| `wp-html.html` | The HTML page ready to paste into WordPress (one Custom HTML block) |
-| `assets/` | Other images |
-| `README.md`, `README.it.md` | Guide for building and publishing the docs pages (English / Italian) |
+| Topic | What it covers | Status |
+|---|---|---|
+| **HTML, the skeleton** | Page structure, headings, paragraphs, links, images, lists, buttons, attributes | ✅ [Read it](https://beeenginejs.com/beeschool/html/) |
+| **CSS, colors and layout** | Coming soon | 🚧 |
+| **JavaScript, the engine** | Coming soon | 🚧 |
 
-Plain HTML, CSS and JavaScript. No frameworks, no build step.
+Every example shows the code on one side and the result on the other, with a **Copy** button and a **Break it** challenge: the mistake to try and how to fix it.
 
-## 🚧 Work in progress
+## Try the lessons
 
-BeeSchool docs are just starting. As new docs pages are added, this README will be updated.
+Interactive lessons: [antonioprosperi2-svg.github.io/BeeSchool](https://antonioprosperi2-svg.github.io/BeeSchool/)
 
-## 🤝 Contributing
+## 🚧 Growing
 
-Contributions are welcome, including your own ideas! Open an issue on [BeeSchool](https://github.com/antonioprosperi2-svg/BeeSchool/issues) and let's talk.
+New pages are added step by step: Python, Rust and more are on the way.
+
+## 🤝 Join the hive
+
+Found a confusing step or a broken example? Have an idea for a lesson? [Open an issue](https://github.com/antonioprosperi2-svg/BeeSchool/issues), all ideas are welcome.

@@ -19,8 +19,10 @@
   --bsd-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --bsd-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
   --bsd-max: 70rem;
+  --bsd-topbar-h: 3.5rem;
 
   box-sizing: border-box;
+  padding-top: calc(var(--bsd-topbar-h) + 2rem);
   position: relative;
   isolation: isolate;
   overflow-x: hidden;
@@ -71,13 +73,31 @@
 
 /* ---------- Top bar ---------- */
 .bsd-home .bsd-home__topbar {
-  position: relative;
-  z-index: 2;
-  margin-bottom: 2rem;
-  padding: 0.55rem 1.25rem;
-  background: var(--bsd-white);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  height: var(--bsd-topbar-h);
+  margin: 0;
+  padding: 0 1.25rem;
+  background-color: #ffffff;
   border-bottom: 2px solid var(--bsd-honey);
   box-shadow: 0 2px 10px rgba(74, 52, 36, 0.06);
+}
+
+body.admin-bar .bsd-home__topbar {
+  top: 32px;
+}
+
+.bsd-home [id] {
+  scroll-margin-top: calc(var(--bsd-topbar-h) + 0.75rem);
+}
+
+body.admin-bar .bsd-home [id] {
+  scroll-margin-top: calc(var(--bsd-topbar-h) + 32px + 0.75rem);
 }
 
 .bsd-home .bsd-home__topbar-inner {
@@ -85,6 +105,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  width: 100%;
   max-width: var(--bsd-max);
   margin: 0 auto;
 }
@@ -562,7 +583,7 @@
   }
 
   .bsd-home .bsd-home__topbar {
-    padding: 0.5rem 0.9rem;
+    padding: 0 0.9rem;
   }
 
   .bsd-home .bsd-home__crumb {
@@ -571,6 +592,16 @@
 
   .bsd-home .bsd-home__topnav a {
     padding: 0.3rem 0.5rem;
+  }
+}
+
+@media (max-width: 782px) {
+  body.admin-bar .bsd-home__topbar {
+    top: 46px;
+  }
+
+  body.admin-bar .bsd-home [id] {
+    scroll-margin-top: calc(var(--bsd-topbar-h) + 46px + 0.75rem);
   }
 }
 

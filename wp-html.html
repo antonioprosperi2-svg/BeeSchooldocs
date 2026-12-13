@@ -1,503 +1,542 @@
 <!-- BeeSchool HTML: paste this whole file into one Custom HTML block -->
 <style>
-/* BeeSchool HTML page. Every selector starts with .bsd-html so the theme stays intact. */
+  /* BeeSchool HTML page. Every selector starts with .bsd-html so the theme stays intact. */
 
-.bsd-html {
-  --bsd-cream: #fffaf0;
-  --bsd-honey: #f6c453;
-  --bsd-honey-deep: #d9a63a;
-  --bsd-honey-soft: #ffe9b3;
-  --bsd-brown: #4a3424;
-  --bsd-brown-soft: #6b5344;
-  --bsd-white: #ffffff;
-  --bsd-html: #e08a5a;
-  --bsd-shadow: 0 8px 24px rgba(74, 52, 36, 0.1);
-  --bsd-radius: 18px;
-  --bsd-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --bsd-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
-  --bsd-max: 70rem;
+  .bsd-html {
+    --bsd-cream: #fffaf0;
+    --bsd-honey: #f6c453;
+    --bsd-honey-deep: #d9a63a;
+    --bsd-honey-soft: #ffe9b3;
+    --bsd-brown: #4a3424;
+    --bsd-brown-soft: #6b5344;
+    --bsd-white: #ffffff;
+    --bsd-html: #e08a5a;
+    --bsd-shadow: 0 8px 24px rgba(74, 52, 36, 0.1);
+    --bsd-radius: 18px;
+    --bsd-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --bsd-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
+    --bsd-max: 70rem;
+    --bsd-topbar-h: 3.5rem;
 
-  box-sizing: border-box;
-  position: relative;
-  isolation: isolate;
-  overflow-x: hidden;
-  color: var(--bsd-brown);
-  font-family: var(--bsd-font);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  background-color: var(--bsd-cream);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='104' viewBox='0 0 60 104'%3E%3Cpath d='M30 2l26 15v30L30 62 4 47V17z' fill='none' stroke='%23f6c453' stroke-opacity='.28' stroke-width='1.2'/%3E%3Cpath d='M0 49l26 15v30L0 109m60-60L34 64v30l26 15' fill='none' stroke='%23f6c453' stroke-opacity='.28' stroke-width='1.2'/%3E%3C/svg%3E");
-  background-size: 60px 104px;
-}
-
-.bsd-html *,
-.bsd-html *::before,
-.bsd-html *::after {
-  box-sizing: border-box;
-}
-
-.bsd-html p,
-.bsd-html h1,
-.bsd-html h2,
-.bsd-html h3 {
-  margin: 0;
-}
-
-.bsd-html a {
-  color: var(--bsd-brown);
-}
-
-.bsd-html a:focus-visible,
-.bsd-html .bsd-html__btn:focus-visible,
-.bsd-html .bsd-html__copy:focus-visible {
-  outline: 3px solid var(--bsd-brown);
-  outline-offset: 3px;
-}
-
-/* ---------- Top bar ---------- */
-.bsd-html .bsd-html__topbar {
-  position: relative;
-  z-index: 2;
-  margin-bottom: 2rem;
-  padding: 0.55rem 1.25rem;
-  background: var(--bsd-white);
-  border-bottom: 2px solid var(--bsd-honey);
-  box-shadow: 0 2px 10px rgba(74, 52, 36, 0.06);
-}
-
-.bsd-html .bsd-html__topbar-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  max-width: var(--bsd-max);
-  margin: 0 auto;
-}
-
-.bsd-html .bsd-html__brand {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-width: 0;
-  white-space: nowrap;
-}
-
-.bsd-html .bsd-html__brand svg {
-  display: block;
-  flex: none;
-}
-
-.bsd-html .bsd-html__brand-name {
-  font-weight: 800;
-  font-size: 1.05rem;
-}
-
-.bsd-html .bsd-html__crumb {
-  color: var(--bsd-brown-soft);
-  font-size: 0.9rem;
-}
-
-.bsd-html .bsd-html__topnav {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  white-space: nowrap;
-}
-
-.bsd-html .bsd-html__topnav a {
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.95rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background 0.2s ease;
-}
-
-.bsd-html .bsd-html__topnav a:hover {
-  background: var(--bsd-honey-soft);
-}
-
-/* ---------- Layout ---------- */
-.bsd-html .bsd-html__section {
-  max-width: var(--bsd-max);
-  margin: 0 auto;
-  padding: 0.5rem 1.25rem 2rem;
-}
-
-.bsd-html .bsd-html__eyebrow {
-  display: inline-block;
-  margin-bottom: 0.5rem;
-  padding: 0.2rem 0.7rem;
-  border-radius: 999px;
-  background: var(--bsd-honey-soft);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.bsd-html .bsd-html__title {
-  font-size: clamp(2rem, 5vw, 3.1rem);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-}
-
-.bsd-html .bsd-html__lead {
-  max-width: 40rem;
-  margin-top: 0.85rem;
-  color: var(--bsd-brown-soft);
-  font-size: 1.15rem;
-}
-
-.bsd-html .bsd-html__hero {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 2rem;
-  align-items: center;
-}
-
-.bsd-html .bsd-html__mascot-wrap {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  order: -1;
-}
-
-.bsd-html .bsd-html__mascot-wrap::after {
-  content: "";
-  position: absolute;
-  inset: 12%;
-  background: radial-gradient(circle, rgba(246, 196, 83, 0.5), transparent 70%);
-  z-index: -1;
-  filter: blur(12px);
-}
-
-.bsd-html .bsd-html__mascot {
-  display: block;
-  width: min(100%, 22rem);
-  max-width: 100%;
-  height: auto;
-  aspect-ratio: 720 / 720;
-  border-radius: 28px;
-  box-shadow: var(--bsd-shadow);
-  animation: bsd-html-float 4.2s ease-in-out infinite;
-}
-
-.bsd-html .bsd-html__h2 {
-  margin-bottom: 0.7rem;
-  font-size: clamp(1.45rem, 3vw, 2rem);
-  letter-spacing: -0.02em;
-}
-
-.bsd-html .bsd-html__intro {
-  max-width: 42rem;
-  margin-bottom: 1.15rem;
-  color: var(--bsd-brown-soft);
-}
-
-.bsd-html .bsd-html__steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.bsd-html .bsd-html__step {
-  background: var(--bsd-white);
-  border: 1px solid rgba(246, 196, 83, 0.35);
-  border-radius: var(--bsd-radius);
-  padding: 1.15rem 1.1rem 1.25rem;
-  box-shadow: var(--bsd-shadow);
-}
-
-.bsd-html .bsd-html__step p:last-child {
-  margin-top: 0.35rem;
-  color: var(--bsd-brown-soft);
-}
-
-.bsd-html .bsd-html__emoji {
-  margin-bottom: 0.4rem;
-  font-size: 1.5rem;
-  line-height: 1;
-}
-
-.bsd-html .bsd-html__h3 {
-  font-size: 1.15rem;
-}
-
-/* ---------- Example cards ---------- */
-.bsd-html .bsd-html__example {
-  margin-top: 1.15rem;
-  background: var(--bsd-white);
-  border: 1px solid rgba(246, 196, 83, 0.35);
-  border-top: 6px solid var(--bsd-html);
-  border-radius: var(--bsd-radius);
-  padding: 1.2rem 1.15rem 1.25rem;
-  box-shadow: var(--bsd-shadow);
-}
-
-.bsd-html .bsd-html__example p {
-  color: var(--bsd-brown-soft);
-}
-
-.bsd-html .bsd-html__example .bsd-html__h3 {
-  margin-bottom: 0.35rem;
-  color: #c56a3d;
-}
-
-.bsd-html .bsd-html__cols {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 0.85rem;
-  margin-top: 0.9rem;
-}
-
-.bsd-html .bsd-html__example .bsd-html__col-label {
-  margin-bottom: 0.35rem;
-  color: var(--bsd-honey-deep);
-  font-family: var(--bsd-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.bsd-html .bsd-html__code,
-.bsd-html .bsd-html__preview {
-  min-height: 7.5rem;
-}
-
-.bsd-html .bsd-html__code {
-  margin: 0;
-  padding: 0.85rem 0.95rem;
-  overflow-x: auto;
-  border-radius: 12px;
-  background: var(--bsd-cream);
-  color: var(--bsd-brown);
-  font-family: var(--bsd-mono);
-  font-size: 0.92rem;
-  line-height: 1.55;
-}
-
-.bsd-html .bsd-html__preview {
-  padding: 0.9rem 1rem;
-  border: 2px solid var(--bsd-honey);
-  border-radius: 12px;
-  background: var(--bsd-white);
-}
-
-.bsd-html .bsd-html__preview p {
-  color: var(--bsd-brown);
-}
-
-.bsd-html .bsd-html__look-h1 {
-  color: var(--bsd-brown);
-  font-size: 1.55rem;
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-.bsd-html .bsd-html__preview .bsd-html__look-h2 {
-  margin-top: 0.25rem;
-  color: var(--bsd-brown-soft);
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.bsd-html .bsd-html__mini-bar {
-  margin-bottom: 0.55rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: 8px;
-  background: var(--bsd-honey-soft);
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.bsd-html .bsd-html__preview a {
-  color: #9a6f12;
-  font-weight: 700;
-  text-decoration: underline;
-}
-
-.bsd-html .bsd-html__preview ul {
-  margin: 0;
-  padding-left: 1.2rem;
-}
-
-.bsd-html .bsd-html__bee-row {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-}
-
-.bsd-html .bsd-html__caption {
-  margin: 0;
-  color: var(--bsd-brown);
-  font-weight: 700;
-}
-
-.bsd-html .bsd-html__honey {
-  display: inline-block;
-  margin-top: 0.7rem;
-  padding: 0.5rem 1rem;
-  border: 0;
-  border-radius: 999px;
-  background: var(--bsd-honey);
-  color: var(--bsd-brown);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.bsd-html .bsd-html__toolbar {
-  display: flex;
-  align-items: center;
-  margin-top: 0.85rem;
-}
-
-.bsd-html .bsd-html__copy {
-  min-width: 6.5rem;
-  padding: 0.45rem 0.95rem;
-  border: 2px solid var(--bsd-honey);
-  border-radius: 999px;
-  background: var(--bsd-white);
-  color: var(--bsd-brown);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.bsd-html .bsd-html__copy:hover {
-  transform: translateY(-2px);
-  background: var(--bsd-honey-soft);
-}
-
-.bsd-html .bsd-html__copy.is-copied {
-  background: var(--bsd-honey);
-}
-
-.bsd-html .bsd-html__break {
-  margin-top: 0.85rem;
-  padding: 0.75rem 0.9rem;
-  border-radius: 12px;
-  background: var(--bsd-honey-soft);
-}
-
-.bsd-html .bsd-html__break p {
-  color: var(--bsd-brown);
-}
-
-.bsd-html .bsd-html__break p + p {
-  margin-top: 0.3rem;
-}
-
-.bsd-html .bsd-html__break strong {
-  color: #c56a3d;
-}
-
-/* ---------- Next ---------- */
-.bsd-html .bsd-html__next {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.4rem;
-}
-
-.bsd-html .bsd-html__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem 1.3rem;
-  border-radius: 999px;
-  border: 2px solid transparent;
-  background: var(--bsd-honey);
-  color: var(--bsd-brown);
-  font: inherit;
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 4px 0 var(--bsd-honey-deep);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.bsd-html .bsd-html__btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 7px 0 var(--bsd-honey-deep);
-}
-
-.bsd-html .bsd-html__soon {
-  display: inline-block;
-  padding: 0.7rem 1.1rem;
-  border: 2px dashed var(--bsd-honey-deep);
-  border-radius: 999px;
-  color: var(--bsd-brown-soft);
-  font-weight: 700;
-}
-
-.bsd-html .bsd-html__section--end {
-  padding-bottom: 3rem;
-}
-
-/* ---------- Motion ---------- */
-@keyframes bsd-html-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-
-/* ---------- Responsive ---------- */
-@media (max-width: 700px) {
-  .bsd-html .bsd-html__hero,
-  .bsd-html .bsd-html__steps,
-  .bsd-html .bsd-html__cols {
-    grid-template-columns: 1fr;
+    box-sizing: border-box;
+    padding-top: calc(var(--bsd-topbar-h) + 2rem);
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+    color: var(--bsd-brown);
+    font-family: var(--bsd-font);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    background-color: var(--bsd-cream);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='104' viewBox='0 0 60 104'%3E%3Cpath d='M30 2l26 15v30L30 62 4 47V17z' fill='none' stroke='%23f6c453' stroke-opacity='.28' stroke-width='1.2'/%3E%3Cpath d='M0 49l26 15v30L0 109m60-60L34 64v30l26 15' fill='none' stroke='%23f6c453' stroke-opacity='.28' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-size: 60px 104px;
   }
 
-  .bsd-html .bsd-html__hero-copy {
-    text-align: center;
+  .bsd-html *,
+  .bsd-html *::before,
+  .bsd-html *::after {
+    box-sizing: border-box;
   }
 
-  .bsd-html .bsd-html__lead {
-    margin-left: auto;
-    margin-right: auto;
+  .bsd-html p,
+  .bsd-html h1,
+  .bsd-html h2,
+  .bsd-html h3 {
+    margin: 0;
   }
 
-  .bsd-html .bsd-html__mascot-wrap {
-    order: 0;
+  .bsd-html a {
+    color: var(--bsd-brown);
   }
 
-  .bsd-html .bsd-html__mascot {
-    width: min(100%, 16.5rem);
+  .bsd-html a:focus-visible,
+  .bsd-html .bsd-html__btn:focus-visible,
+  .bsd-html .bsd-html__copy:focus-visible {
+    outline: 3px solid var(--bsd-brown);
+    outline-offset: 3px;
   }
 
+  /* ---------- Top bar ---------- */
   .bsd-html .bsd-html__topbar {
-    padding: 0.5rem 0.9rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    height: var(--bsd-topbar-h);
+    margin: 0;
+    padding: 0 1.25rem;
+    background-color: #ffffff;
+    border-bottom: 2px solid var(--bsd-honey);
+    box-shadow: 0 2px 10px rgba(74, 52, 36, 0.06);
+  }
+
+  body.admin-bar .bsd-html__topbar {
+    top: 32px;
+  }
+
+  .bsd-html [id] {
+    scroll-margin-top: calc(var(--bsd-topbar-h) + 0.75rem);
+  }
+
+  body.admin-bar .bsd-html [id] {
+    scroll-margin-top: calc(var(--bsd-topbar-h) + 32px + 0.75rem);
+  }
+
+  .bsd-html .bsd-html__topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    max-width: var(--bsd-max);
+    margin: 0 auto;
+  }
+
+  .bsd-html .bsd-html__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .bsd-html .bsd-html__brand svg {
+    display: block;
+    flex: none;
+  }
+
+  .bsd-html .bsd-html__brand-name {
+    font-weight: 800;
+    font-size: 1.05rem;
   }
 
   .bsd-html .bsd-html__crumb {
-    display: none;
+    color: var(--bsd-brown-soft);
+    font-size: 0.9rem;
+  }
+
+  .bsd-html .bsd-html__topnav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    white-space: nowrap;
   }
 
   .bsd-html .bsd-html__topnav a {
-    padding: 0.3rem 0.5rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .bsd-html .bsd-html__topnav a:hover {
+    background: var(--bsd-honey-soft);
+  }
+
+  /* ---------- Layout ---------- */
+  .bsd-html .bsd-html__section {
+    max-width: var(--bsd-max);
+    margin: 0 auto;
+    padding: 0.5rem 1.25rem 2rem;
+  }
+
+  .bsd-html .bsd-html__eyebrow {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background: var(--bsd-honey-soft);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .bsd-html .bsd-html__title {
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .bsd-html .bsd-html__lead {
+    max-width: 40rem;
+    margin-top: 0.85rem;
+    color: var(--bsd-brown-soft);
+    font-size: 1.15rem;
+  }
+
+  .bsd-html .bsd-html__hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .bsd-html .bsd-html__mascot-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    order: -1;
+  }
+
+  .bsd-html .bsd-html__mascot-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 12%;
+    background: radial-gradient(circle, rgba(246, 196, 83, 0.5), transparent 70%);
+    z-index: -1;
+    filter: blur(12px);
+  }
+
+  .bsd-html .bsd-html__mascot {
+    display: block;
+    width: min(100%, 22rem);
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 720 / 720;
+    border-radius: 28px;
+    box-shadow: var(--bsd-shadow);
+    animation: bsd-html-float 4.2s ease-in-out infinite;
+  }
+
+  .bsd-html .bsd-html__h2 {
+    margin-bottom: 0.7rem;
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    letter-spacing: -0.02em;
+  }
+
+  .bsd-html .bsd-html__intro {
+    max-width: 42rem;
+    margin-bottom: 1.15rem;
+    color: var(--bsd-brown-soft);
+  }
+
+  .bsd-html .bsd-html__steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .bsd-html .bsd-html__step {
+    background: var(--bsd-white);
+    border: 1px solid rgba(246, 196, 83, 0.35);
+    border-radius: var(--bsd-radius);
+    padding: 1.15rem 1.1rem 1.25rem;
+    box-shadow: var(--bsd-shadow);
+  }
+
+  .bsd-html .bsd-html__step p:last-child {
+    margin-top: 0.35rem;
+    color: var(--bsd-brown-soft);
+  }
+
+  .bsd-html .bsd-html__emoji {
+    margin-bottom: 0.4rem;
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .bsd-html .bsd-html__h3 {
+    font-size: 1.15rem;
+  }
+
+  /* ---------- Example cards ---------- */
+  .bsd-html .bsd-html__example {
+    margin-top: 1.15rem;
+    background: var(--bsd-white);
+    border: 1px solid rgba(246, 196, 83, 0.35);
+    border-top: 6px solid var(--bsd-html);
+    border-radius: var(--bsd-radius);
+    padding: 1.2rem 1.15rem 1.25rem;
+    box-shadow: var(--bsd-shadow);
+  }
+
+  .bsd-html .bsd-html__example p {
+    color: var(--bsd-brown-soft);
+  }
+
+  .bsd-html .bsd-html__example .bsd-html__h3 {
+    margin-bottom: 0.35rem;
+    color: #c56a3d;
+  }
+
+  .bsd-html .bsd-html__cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 0.85rem;
+    margin-top: 0.9rem;
+  }
+
+  .bsd-html .bsd-html__example .bsd-html__col-label {
+    margin-bottom: 0.35rem;
+    color: var(--bsd-honey-deep);
+    font-family: var(--bsd-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .bsd-html .bsd-html__code,
+  .bsd-html .bsd-html__preview {
+    min-height: 7.5rem;
+  }
+
+  .bsd-html .bsd-html__code {
+    margin: 0;
+    padding: 0.85rem 0.95rem;
+    overflow-x: auto;
+    border-radius: 12px;
+    background: var(--bsd-cream);
+    color: var(--bsd-brown);
+    font-family: var(--bsd-mono);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .bsd-html .bsd-html__preview {
+    padding: 0.9rem 1rem;
+    border: 2px solid var(--bsd-honey);
+    border-radius: 12px;
+    background: var(--bsd-white);
+  }
+
+  .bsd-html .bsd-html__preview p {
+    color: var(--bsd-brown);
+  }
+
+  .bsd-html .bsd-html__look-h1 {
+    color: var(--bsd-brown);
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .bsd-html .bsd-html__preview .bsd-html__look-h2 {
+    margin-top: 0.25rem;
+    color: var(--bsd-brown-soft);
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .bsd-html .bsd-html__mini-bar {
+    margin-bottom: 0.55rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 8px;
+    background: var(--bsd-honey-soft);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .bsd-html .bsd-html__preview a {
+    color: #9a6f12;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .bsd-html .bsd-html__preview ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+
+  .bsd-html .bsd-html__bee-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .bsd-html .bsd-html__caption {
+    margin: 0;
+    color: var(--bsd-brown);
+    font-weight: 700;
+  }
+
+  .bsd-html .bsd-html__honey {
+    display: inline-block;
+    margin-top: 0.7rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--bsd-honey);
+    color: var(--bsd-brown);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .bsd-html .bsd-html__toolbar {
+    display: flex;
+    align-items: center;
+    margin-top: 0.85rem;
+  }
+
+  .bsd-html .bsd-html__copy {
+    min-width: 6.5rem;
+    padding: 0.45rem 0.95rem;
+    border: 2px solid var(--bsd-honey);
+    border-radius: 999px;
+    background: var(--bsd-white);
+    color: var(--bsd-brown);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .bsd-html .bsd-html__copy:hover {
+    transform: translateY(-2px);
+    background: var(--bsd-honey-soft);
+  }
+
+  .bsd-html .bsd-html__copy.is-copied {
+    background: var(--bsd-honey);
+  }
+
+  .bsd-html .bsd-html__break {
+    margin-top: 0.85rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--bsd-honey-soft);
+  }
+
+  .bsd-html .bsd-html__break p {
+    color: var(--bsd-brown);
+  }
+
+  .bsd-html .bsd-html__break p+p {
+    margin-top: 0.3rem;
+  }
+
+  .bsd-html .bsd-html__break strong {
+    color: #c56a3d;
+  }
+
+  /* ---------- Next ---------- */
+  .bsd-html .bsd-html__next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.4rem;
+  }
+
+  .bsd-html .bsd-html__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.3rem;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background: var(--bsd-honey);
+    color: var(--bsd-brown);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 0 var(--bsd-honey-deep);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .bsd-html .bsd-html__btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 0 var(--bsd-honey-deep);
+  }
+
+  .bsd-html .bsd-html__soon {
+    display: inline-block;
+    padding: 0.7rem 1.1rem;
+    border: 2px dashed var(--bsd-honey-deep);
+    border-radius: 999px;
+    color: var(--bsd-brown-soft);
+    font-weight: 700;
+  }
+
+  .bsd-html .bsd-html__section--end {
+    padding-bottom: 3rem;
+  }
+
+  /* ---------- Motion ---------- */
+  @keyframes bsd-html-float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 700px) {
+
+    .bsd-html .bsd-html__hero,
+    .bsd-html .bsd-html__steps,
+    .bsd-html .bsd-html__cols {
+      grid-template-columns: 1fr;
+    }
+
+    .bsd-html .bsd-html__hero-copy {
+      text-align: center;
+    }
+
+    .bsd-html .bsd-html__lead {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .bsd-html .bsd-html__mascot-wrap {
+      order: 0;
+    }
+
+    .bsd-html .bsd-html__mascot {
+      width: min(100%, 16.5rem);
+    }
+
+    .bsd-html .bsd-html__topbar {
+      padding: 0 0.9rem;
+    }
+
+    .bsd-html .bsd-html__crumb {
+      display: none;
+    }
+
+    .bsd-html .bsd-html__topnav a {
+      padding: 0.3rem 0.5rem;
+    }
+  }
+
+  @media (max-width: 782px) {
+  body.admin-bar .bsd-html__topbar {
+    top: 46px;
+  }
+
+  body.admin-bar .bsd-html [id] {
+    scroll-margin-top: calc(var(--bsd-topbar-h) + 46px + 0.75rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bsd-html .bsd-html__mascot {
-    animation: none;
-  }
+    .bsd-html .bsd-html__mascot {
+      animation: none;
+    }
 
-  .bsd-html .bsd-html__copy,
-  .bsd-html .bsd-html__btn,
-  .bsd-html .bsd-html__topnav a {
-    transition: none;
-  }
+    .bsd-html .bsd-html__copy,
+    .bsd-html .bsd-html__btn,
+    .bsd-html .bsd-html__topnav a {
+      transition: none;
+    }
 
-  .bsd-html .bsd-html__copy:hover,
-  .bsd-html .bsd-html__btn:hover {
-    transform: none;
+    .bsd-html .bsd-html__copy:hover,
+    .bsd-html .bsd-html__btn:hover {
+      transform: none;
+    }
   }
-}
 </style>
 <div class="bsd-html">
 
@@ -519,7 +558,8 @@
         <span class="bsd-html__crumb">docs / HTML</span>
       </div>
       <nav class="bsd-html__topnav" aria-label="BeeSchool links">
-        <a href="https://antonioprosperi2-svg.github.io/BeeSchool/" target="_blank" rel="noopener noreferrer">Lessons</a>
+        <a href="https://antonioprosperi2-svg.github.io/BeeSchool/" target="_blank"
+          rel="noopener noreferrer">Lessons</a>
         <a href="https://github.com/antonioprosperi2-svg/BeeSchool" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -530,11 +570,12 @@
       <div class="bsd-html__hero-copy">
         <p class="bsd-html__eyebrow">HTML</p>
         <h1 id="bsd-html-title" class="bsd-html__title">HTML, the skeleton</h1>
-        <p class="bsd-html__lead">HTML is the skeleton of every page. Tags tell the browser what each piece is: a title, a paragraph, a link, a picture.</p>
+        <p class="bsd-html__lead">HTML is the skeleton of every page. Tags tell the browser what each piece is: a title,
+          a paragraph, a link, a picture.</p>
       </div>
       <div class="bsd-html__mascot-wrap">
         <img class="bsd-html__mascot"
-          src="https://beeenginejs.com/wp-content/uploads/2026/12/72a7248dc7b2fd1c7feea2256fe3fc096c5437aebf9d7cffeaea71035ed759c9-1.jpg"
+          src="https://beeenginejs.com/wp-content/uploads/2026/12/d88603a03fff3320349974cf227f86a144f7f40ed485b660747a88e8294d7a01-1.jpg"
           width="720" height="720" loading="eager" fetchpriority="high" decoding="async"
           alt="A smiling cartoon bee wearing a graduation cap and holding a diploma">
       </div>
@@ -543,7 +584,8 @@
 
   <section class="bsd-html__section" aria-labelledby="bsd-html-how">
     <h2 id="bsd-html-how" class="bsd-html__h2">Copy, break, fix</h2>
-    <p class="bsd-html__intro">Read a small snippet, copy it, then change one thing on purpose. When it breaks, you can see what that tag was doing.</p>
+    <p class="bsd-html__intro">Read a small snippet, copy it, then change one thing on purpose. When it breaks, you can
+      see what that tag was doing.</p>
     <div class="bsd-html__steps">
       <article class="bsd-html__step">
         <p class="bsd-html__emoji" aria-hidden="true">📋</p>
@@ -565,7 +607,8 @@
 
   <section class="bsd-html__section" aria-labelledby="bsd-html-page">
     <h2 id="bsd-html-page" class="bsd-html__h2">A page has a shape</h2>
-    <p class="bsd-html__intro">Every HTML page has the same bones. The head holds the title. The body holds what people see.</p>
+    <p class="bsd-html__intro">Every HTML page has the same bones. The head holds the title. The body holds what people
+      see.</p>
 
     <article class="bsd-html__example">
       <h3 class="bsd-html__h3">Page structure</h3>
@@ -661,12 +704,14 @@
       <div class="bsd-html__cols">
         <div>
           <p class="bsd-html__col-label">HTML</p>
-          <pre class="bsd-html__code"><code data-bsd-src>&lt;a href="https://antonioprosperi2-svg.github.io/BeeSchool/lessons/html/"&gt;Start HTML&lt;/a&gt;</code></pre>
+          <pre
+            class="bsd-html__code"><code data-bsd-src>&lt;a href="https://antonioprosperi2-svg.github.io/BeeSchool/lessons/html/"&gt;Start HTML&lt;/a&gt;</code></pre>
         </div>
         <div>
           <p class="bsd-html__col-label">Result</p>
           <div class="bsd-html__preview">
-            <a href="https://antonioprosperi2-svg.github.io/BeeSchool/lessons/html/" target="_blank" rel="noopener noreferrer">Start HTML</a>
+            <a href="https://antonioprosperi2-svg.github.io/BeeSchool/lessons/html/" target="_blank"
+              rel="noopener noreferrer">Start HTML</a>
           </div>
         </div>
       </div>
@@ -681,11 +726,13 @@
 
     <article class="bsd-html__example">
       <h3 class="bsd-html__h3">Images</h3>
-      <p>img has no closing tag. src is the file. alt is the text someone hears, or reads if the picture does not load.</p>
+      <p>img has no closing tag. src is the file. alt is the text someone hears, or reads if the picture does not load.
+      </p>
       <div class="bsd-html__cols">
         <div>
           <p class="bsd-html__col-label">HTML</p>
-          <pre class="bsd-html__code"><code data-bsd-src>&lt;img src="bee.png" alt="A smiling bee" width="64" height="64"&gt;</code></pre>
+          <pre
+            class="bsd-html__code"><code data-bsd-src>&lt;img src="bee.png" alt="A smiling bee" width="64" height="64"&gt;</code></pre>
         </div>
         <div>
           <p class="bsd-html__col-label">Result</p>
@@ -781,7 +828,8 @@
 
   <section class="bsd-html__section" aria-labelledby="bsd-html-attr">
     <h2 id="bsd-html-attr" class="bsd-html__h2">Attributes</h2>
-    <p class="bsd-html__intro">An attribute is extra information inside the opening tag. The name matters: href, src, alt, class, width.</p>
+    <p class="bsd-html__intro">An attribute is extra information inside the opening tag. The name matters: href, src,
+      alt, class, width.</p>
 
     <article class="bsd-html__example">
       <h3 class="bsd-html__h3">Names have to be exact</h3>
@@ -789,12 +837,14 @@
       <div class="bsd-html__cols">
         <div>
           <p class="bsd-html__col-label">HTML</p>
-          <pre class="bsd-html__code"><code data-bsd-src>&lt;a href="https://github.com/antonioprosperi2-svg/BeeSchool" target="_blank"&gt;GitHub&lt;/a&gt;</code></pre>
+          <pre
+            class="bsd-html__code"><code data-bsd-src>&lt;a href="https://github.com/antonioprosperi2-svg/BeeSchool" target="_blank"&gt;GitHub&lt;/a&gt;</code></pre>
         </div>
         <div>
           <p class="bsd-html__col-label">Result</p>
           <div class="bsd-html__preview">
-            <a href="https://github.com/antonioprosperi2-svg/BeeSchool" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/antonioprosperi2-svg/BeeSchool" target="_blank"
+              rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       </div>
@@ -812,74 +862,75 @@
     <h2 id="bsd-html-next" class="bsd-html__h2">Try it for real</h2>
     <p class="bsd-html__intro">The HTML lesson in BeeSchool lets you break a real button and fix it in the browser.</p>
     <div class="bsd-html__next">
-      <a class="bsd-html__btn" href="https://antonioprosperi2-svg.github.io/BeeSchool/lessons/html/" target="_blank" rel="noopener noreferrer">Open the HTML lesson</a>
+      <a class="bsd-html__btn" href="https://antonioprosperi2-svg.github.io/BeeSchool/lessons/html/" target="_blank"
+        rel="noopener noreferrer">Open the HTML lesson</a>
       <span class="bsd-html__soon">CSS — coming soon</span>
     </div>
   </section>
 
 </div>
 <script>
-/* BeeSchool HTML page. No ampersands or angle brackets in this script:
-   WordPress rewrites them inside a Custom HTML block and the script dies. */
-(function () {
-  "use strict";
+  /* BeeSchool HTML page. No ampersands or angle brackets in this script:
+     WordPress rewrites them inside a Custom HTML block and the script dies. */
+  (function () {
+    "use strict";
 
-  function fallbackCopy(text) {
-    var area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "readonly");
-    document.body.appendChild(area);
-    area.select();
-    document.execCommand("copy");
-    document.body.removeChild(area);
-    return Promise.resolve();
-  }
-
-  function copyText(text) {
-    if (navigator.clipboard) {
-      if (navigator.clipboard.writeText) {
-        return navigator.clipboard.writeText(text);
-      }
+    function fallbackCopy(text) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "readonly");
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      document.body.removeChild(area);
+      return Promise.resolve();
     }
-    return fallbackCopy(text);
-  }
 
-  function init() {
-    var root = document.querySelector(".bsd-html");
-    if (!root) return;
+    function copyText(text) {
+      if (navigator.clipboard) {
+        if (navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text);
+        }
+      }
+      return fallbackCopy(text);
+    }
 
-    var buttons = root.querySelectorAll("[data-bsd-copy]");
-    Array.prototype.forEach.call(buttons, function (btn) {
-      btn.addEventListener("click", function () {
-        if (btn.classList.contains("is-copied")) return;
-        var card = btn.closest(".bsd-html__example");
-        if (!card) return;
-        var code = card.querySelector("[data-bsd-src]");
-        if (!code) return;
-        var label = btn.getAttribute("data-bsd-label");
-        if (!label) {
-          label = btn.textContent;
-          btn.setAttribute("data-bsd-label", label);
-        }
-        function markCopied() {
-          btn.textContent = "Copied";
-          btn.classList.add("is-copied");
-          window.setTimeout(function () {
-            btn.textContent = label;
-            btn.classList.remove("is-copied");
-          }, 1400);
-        }
-        copyText(code.textContent).then(markCopied, function () {
-          fallbackCopy(code.textContent).then(markCopied);
+    function init() {
+      var root = document.querySelector(".bsd-html");
+      if (!root) return;
+
+      var buttons = root.querySelectorAll("[data-bsd-copy]");
+      Array.prototype.forEach.call(buttons, function (btn) {
+        btn.addEventListener("click", function () {
+          if (btn.classList.contains("is-copied")) return;
+          var card = btn.closest(".bsd-html__example");
+          if (!card) return;
+          var code = card.querySelector("[data-bsd-src]");
+          if (!code) return;
+          var label = btn.getAttribute("data-bsd-label");
+          if (!label) {
+            label = btn.textContent;
+            btn.setAttribute("data-bsd-label", label);
+          }
+          function markCopied() {
+            btn.textContent = "Copied";
+            btn.classList.add("is-copied");
+            window.setTimeout(function () {
+              btn.textContent = label;
+              btn.classList.remove("is-copied");
+            }, 1400);
+          }
+          copyText(code.textContent).then(markCopied, function () {
+            fallbackCopy(code.textContent).then(markCopied);
+          });
         });
       });
-    });
-  }
+    }
 
-  if (document.querySelector(".bsd-html")) {
-    init();
-  } else {
-    document.addEventListener("DOMContentLoaded", init);
-  }
-})();
+    if (document.querySelector(".bsd-html")) {
+      init();
+    } else {
+      document.addEventListener("DOMContentLoaded", init);
+    }
+  })();
 </script>
