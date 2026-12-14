@@ -1,34 +1,46 @@
-/* BeeSchool home — all selectors scoped to .bsd-home so WordPress themes stay intact. */
+/* BeeSchool home — all selectors scoped to .bsd-home so WordPress themes stay intact.
+   Color variables match the HTML lesson page (.bsd-html). */
 
 .bsd-home {
-  --bsd-cream: #fffaf0;
+  --bsd-bg: #1b140d;
+  --bsd-bg-2: #2a1d12;
+  --bsd-cream: #f7ecd6;
+  --bsd-ink: #3b2814;
   --bsd-honey: #f6c453;
-  --bsd-honey-deep: #d9a63a;
+  --bsd-honey-deep: #d9962b;
   --bsd-honey-soft: #ffe9b3;
-  --bsd-brown: #4a3424;
-  --bsd-brown-soft: #6b5344;
+  --bsd-brown: #3b2814;
+  --bsd-brown-soft: #e4d3b4;
   --bsd-white: #ffffff;
+  --bsd-code: #140e09;
+  --bsd-panel: #24180f;
+  --bsd-break: #e07a5f;
+  --bsd-fix: #7dcea0;
   --bsd-html: #e08a5a;
   --bsd-css: #5a8fd8;
   --bsd-js: #e2b15a;
-  --bsd-ok: #2f6b3c;
-  --bsd-shadow: 0 8px 24px rgba(74, 52, 36, 0.1);
+  --bsd-ok: #7dcea0;
+  --bsd-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
   --bsd-radius: 18px;
   --bsd-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --bsd-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
   --bsd-max: 70rem;
+  --bsd-topbar-h: 3.5rem;
 
   box-sizing: border-box;
+  padding-top: calc(var(--bsd-topbar-h) + 2rem);
   position: relative;
   isolation: isolate;
   overflow-x: hidden;
-  color: var(--bsd-brown);
+  color: var(--bsd-cream);
   font-family: var(--bsd-font);
   font-size: 1.0625rem;
   line-height: 1.65;
-  background-color: var(--bsd-cream);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='104' viewBox='0 0 60 104'%3E%3Cpath d='M30 2l26 15v30L30 62 4 47V17z' fill='none' stroke='%23f6c453' stroke-opacity='.28' stroke-width='1.2'/%3E%3Cpath d='M0 49l26 15v30L0 109m60-60L34 64v30l26 15' fill='none' stroke='%23f6c453' stroke-opacity='.28' stroke-width='1.2'/%3E%3C/svg%3E");
-  background-size: 60px 104px;
+  background-color: var(--bsd-bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='104' viewBox='0 0 60 104'%3E%3Cpath d='M30 2l26 15v30L30 62 4 47V17z' fill='none' stroke='%23f6c453' stroke-opacity='.13' stroke-width='1.2'/%3E%3Cpath d='M0 49l26 15v30L0 109m60-60L34 64v30l26 15' fill='none' stroke='%23f6c453' stroke-opacity='.13' stroke-width='1.2'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, var(--bsd-bg-2) 0%, var(--bsd-bg) 46%, #120d09 100%);
+  background-size: 60px 104px, auto;
 }
 
 .bsd-home *,
@@ -44,13 +56,22 @@
   margin: 0;
 }
 
+.bsd-home .bsd-home__title,
+.bsd-home .bsd-home__h2 {
+  color: var(--bsd-honey);
+}
+
 .bsd-home a {
-  color: var(--bsd-brown);
+  color: var(--bsd-honey);
+}
+
+.bsd-home a:hover {
+  text-decoration: underline;
 }
 
 .bsd-home a:focus-visible,
 .bsd-home .bsd-home__btn:focus-visible {
-  outline: 3px solid var(--bsd-brown);
+  outline: 3px solid var(--bsd-honey);
   outline-offset: 3px;
 }
 
@@ -69,13 +90,32 @@
 
 /* ---------- Top bar ---------- */
 .bsd-home .bsd-home__topbar {
-  position: relative;
-  z-index: 2;
-  margin-bottom: 2rem;
-  padding: 0.55rem 1.25rem;
-  background: var(--bsd-white);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  height: var(--bsd-topbar-h);
+  margin: 0;
+  padding: 0 1.25rem;
+  background-color: #1b140d;
+  color: var(--bsd-cream);
   border-bottom: 2px solid var(--bsd-honey);
-  box-shadow: 0 2px 10px rgba(74, 52, 36, 0.06);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+body.admin-bar .bsd-home__topbar {
+  top: 32px;
+}
+
+.bsd-home [id] {
+  scroll-margin-top: calc(var(--bsd-topbar-h) + 0.75rem);
+}
+
+body.admin-bar .bsd-home [id] {
+  scroll-margin-top: calc(var(--bsd-topbar-h) + 32px + 0.75rem);
 }
 
 .bsd-home .bsd-home__topbar-inner {
@@ -83,6 +123,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  width: 100%;
   max-width: var(--bsd-max);
   margin: 0 auto;
 }
@@ -101,6 +142,7 @@
 }
 
 .bsd-home .bsd-home__brand-name {
+  color: var(--bsd-cream);
   font-weight: 800;
   font-size: 1.05rem;
 }
@@ -120,14 +162,15 @@
 .bsd-home .bsd-home__topnav a {
   padding: 0.3rem 0.7rem;
   border-radius: 999px;
+  color: var(--bsd-honey);
   font-size: 0.95rem;
   font-weight: 700;
   text-decoration: none;
-  transition: background 0.2s ease;
 }
 
 .bsd-home .bsd-home__topnav a:hover {
-  background: var(--bsd-honey-soft);
+  background: transparent;
+  text-decoration: underline;
 }
 
 /* ---------- Hero ---------- */
@@ -181,7 +224,7 @@
   content: "";
   position: absolute;
   inset: 12%;
-  background: radial-gradient(circle, rgba(246, 196, 83, 0.5), transparent 70%);
+  background: radial-gradient(circle, rgba(246, 196, 83, 0.35), transparent 70%);
   z-index: -1;
   filter: blur(12px);
 }
@@ -202,7 +245,8 @@
   margin-bottom: 0.5rem;
   padding: 0.2rem 0.7rem;
   border-radius: 999px;
-  background: var(--bsd-honey-soft);
+  background: var(--bsd-honey);
+  color: var(--bsd-ink);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -218,7 +262,7 @@
 .bsd-home .bsd-home__lead {
   margin-top: 0.85rem;
   max-width: 36rem;
-  color: var(--bsd-brown-soft);
+  color: var(--bsd-cream);
   font-size: 1.15rem;
 }
 
@@ -247,30 +291,33 @@
 
 .bsd-home .bsd-home__btn:hover {
   transform: translateY(-3px);
+  text-decoration: none;
 }
 
 .bsd-home .bsd-home__btn--primary {
-  background: var(--bsd-honey);
-  color: var(--bsd-brown);
-  box-shadow: 0 4px 0 var(--bsd-honey-deep);
+  background: linear-gradient(180deg, var(--bsd-honey) 0%, var(--bsd-honey-deep) 100%);
+  color: var(--bsd-ink);
+  box-shadow: 0 4px 0 #a8741c;
 }
 
 .bsd-home .bsd-home__btn--primary:hover {
-  box-shadow: 0 7px 0 var(--bsd-honey-deep);
+  box-shadow: 0 7px 0 #a8741c;
 }
 
 .bsd-home .bsd-home__btn--ghost {
-  background: var(--bsd-white);
+  background: transparent;
   border-color: var(--bsd-honey);
-  box-shadow: var(--bsd-shadow);
+  color: var(--bsd-cream);
+  box-shadow: none;
 }
 
 .bsd-home .bsd-home__btn--text {
   background: transparent;
-  border-color: var(--bsd-brown);
+  border-color: var(--bsd-honey);
+  color: var(--bsd-honey);
 }
 
-/* ---------- Sections and cards ---------- */
+/* ---------- Sections and honeycomb cells ---------- */
 .bsd-home .bsd-home__section {
   max-width: var(--bsd-max);
   margin: 0 auto;
@@ -285,46 +332,88 @@
 }
 
 .bsd-home .bsd-home__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  max-width: 54rem;
+  margin-right: auto;
+  margin-left: auto;
+  perspective: 900px;
 }
 
 .bsd-home .bsd-home__card {
-  background: var(--bsd-white);
-  border-radius: var(--bsd-radius);
-  padding: 1.35rem 1.25rem 1.45rem;
-  box-shadow: var(--bsd-shadow);
-  border: 1px solid rgba(246, 196, 83, 0.35);
-  transition: opacity 0.55s ease, transform 0.55s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 16rem;
+  height: 22.5rem;
+  margin: 0 -0.35rem;
+  padding: 4.6rem 1.7rem 3.8rem;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(165deg, #f8d078 0%, var(--bsd-honey) 46%, var(--bsd-honey-deep) 100%);
+  color: var(--bsd-ink);
+  text-align: center;
+  clip-path: polygon(50% 5%, 100% 20%, 100% 80%, 50% 95%, 0% 80%, 0% 20%);
+  filter: drop-shadow(0 8px 0 #8a5a14) drop-shadow(0 16px 14px rgba(0, 0, 0, 0.5));
+  transform: rotateX(8deg) rotateY(-6deg);
+  transition: opacity 0.55s ease, transform 0.35s ease, filter 0.35s ease;
 }
 
-.bsd-home .bsd-home__card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 32px rgba(74, 52, 36, 0.14);
+.bsd-home .bsd-home__card:nth-child(2) {
+  margin-top: 2.15rem;
+  transition-delay: 0.08s;
 }
 
-/* Reveal: only once JS has added .bsd-home--js; without JS everything stays visible. */
-.bsd-home.bsd-home--js .bsd-home__card,
+.bsd-home .bsd-home__card:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.bsd-home a.bsd-home__card {
+  display: flex;
+  color: var(--bsd-ink);
+  text-decoration: none;
+}
+
+.bsd-home a.bsd-home__card:hover {
+  text-decoration: none;
+}
+
+.bsd-home .bsd-home__soon {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bsd-ink);
+  color: var(--bsd-cream);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Reveal: only once JS has added .bsd-home--js. Cells keep their tilt. */
 .bsd-home.bsd-home--js .bsd-home__demo,
 .bsd-home.bsd-home--js .bsd-home__hive {
   opacity: 0;
   transform: translateY(18px);
 }
 
-.bsd-home.bsd-home--js .bsd-home__card.is-visible,
+.bsd-home.bsd-home--js .bsd-home__card {
+  opacity: 0;
+}
+
 .bsd-home.bsd-home--js .bsd-home__demo.is-visible,
 .bsd-home.bsd-home--js .bsd-home__hive.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-.bsd-home.bsd-home--js .bsd-home__card.is-visible:hover {
-  transform: translateY(-6px);
+.bsd-home.bsd-home--js .bsd-home__card.is-visible {
+  opacity: 1;
 }
-
-.bsd-home .bsd-home__card:nth-child(2) { transition-delay: 0.08s; }
-.bsd-home .bsd-home__card:nth-child(3) { transition-delay: 0.16s; }
 
 .bsd-home .bsd-home__emoji {
   font-size: 1.85rem;
@@ -337,8 +426,15 @@
   margin-bottom: 0.4rem;
 }
 
-.bsd-home .bsd-home__card p:last-child {
-  color: var(--bsd-brown-soft);
+.bsd-home .bsd-home__card .bsd-home__h3,
+.bsd-home .bsd-home__card p {
+  color: var(--bsd-ink);
+}
+
+.bsd-home .bsd-home__card .bsd-home__lang,
+.bsd-home .bsd-home__card .bsd-home__soon {
+  background: var(--bsd-ink);
+  color: var(--bsd-cream);
 }
 
 .bsd-home .bsd-home__lang {
@@ -346,36 +442,13 @@
   margin-bottom: 0.55rem;
   padding: 0.15rem 0.65rem;
   border-radius: 999px;
+  background: var(--bsd-ink);
+  color: var(--bsd-cream);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--bsd-white);
 }
-
-.bsd-home .bsd-home__card--html {
-  border-top: 6px solid var(--bsd-html);
-}
-.bsd-home .bsd-home__card--html .bsd-home__lang {
-  background: var(--bsd-html);
-  color: var(--bsd-brown);
-}
-.bsd-home .bsd-home__card--html .bsd-home__h3 { color: #c56a3d; }
-
-.bsd-home .bsd-home__card--css {
-  border-top: 6px solid var(--bsd-css);
-}
-.bsd-home .bsd-home__card--css .bsd-home__lang {
-  background: #3d6eb8;
-  color: var(--bsd-white);
-}
-.bsd-home .bsd-home__card--css .bsd-home__h3 { color: #3d6eb8; }
-
-.bsd-home .bsd-home__card--js {
-  border-top: 6px solid var(--bsd-js);
-}
-.bsd-home .bsd-home__card--js .bsd-home__lang { background: var(--bsd-js); color: var(--bsd-brown); }
-.bsd-home .bsd-home__card--js .bsd-home__h3 { color: #9a6f12; }
 
 /* ---------- Typing demo (min-heights reserve space before JS; no CLS) ---------- */
 .bsd-home .bsd-home__demo {
@@ -388,7 +461,8 @@
 .bsd-home .bsd-home__code {
   position: relative;
   min-height: 6.25rem;
-  background: var(--bsd-white);
+  background: var(--bsd-code);
+  color: var(--bsd-cream);
   border: 2px solid var(--bsd-honey);
   border-radius: var(--bsd-radius);
   padding: 1rem 1.15rem 1.1rem;
@@ -399,7 +473,7 @@
 .bsd-home .bsd-home__prompt {
   display: block;
   margin-bottom: 0.45rem;
-  color: var(--bsd-honey-deep);
+  color: var(--bsd-honey);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -409,6 +483,7 @@
 .bsd-home .bsd-home__pre {
   margin: 0;
   min-height: 2.5em;
+  color: var(--bsd-cream);
   font: inherit;
   font-size: 1.05rem;
   line-height: 1.5;
@@ -417,11 +492,11 @@
 }
 
 .bsd-home .bsd-home__typed.is-broken {
-  color: #b85c38;
+  color: var(--bsd-break);
 }
 
 .bsd-home .bsd-home__typed.is-fixed {
-  color: var(--bsd-ok);
+  color: var(--bsd-fix);
 }
 
 .bsd-home .bsd-home__cursor {
@@ -429,7 +504,7 @@
   width: 0.55ch;
   height: 1.05em;
   margin-left: 1px;
-  background: var(--bsd-brown);
+  background: var(--bsd-cream);
   vertical-align: text-bottom;
   animation: bsd-home-blink 1s step-end infinite;
 }
@@ -465,7 +540,7 @@
   font-weight: 800;
   font-size: 1.15rem;
   line-height: 1.5;
-  color: var(--bsd-ok);
+  color: var(--bsd-fix);
   opacity: 0;
 }
 
@@ -479,7 +554,7 @@
 }
 
 .bsd-home .bsd-home__hive {
-  background: var(--bsd-white);
+  background: var(--bsd-panel);
   border: 2px solid var(--bsd-honey);
   border-radius: 24px;
   padding: 1.75rem 1.4rem 1.9rem;
@@ -491,7 +566,7 @@
 .bsd-home .bsd-home__hive p {
   max-width: 40rem;
   margin: 0 auto 1.25rem;
-  color: var(--bsd-brown-soft);
+  color: var(--bsd-cream);
 }
 
 /* ---------- Motion ---------- */
@@ -516,11 +591,32 @@
   50% { opacity: 0; }
 }
 
+/* Desktop hover: a cell lifts and straightens. Touch screens stay tilted. */
+@media (hover: hover) and (pointer: fine) {
+  .bsd-home .bsd-home__card:hover,
+  .bsd-home.bsd-home--js .bsd-home__card.is-visible:hover {
+    transform: rotateX(0deg) rotateY(0deg) translateY(-12px);
+    filter: drop-shadow(0 14px 0 #8a5a14) drop-shadow(0 22px 16px rgba(0, 0, 0, 0.55));
+  }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 700px) {
-  .bsd-home .bsd-home__hero-inner,
-  .bsd-home .bsd-home__grid {
+  .bsd-home .bsd-home__hero-inner {
     grid-template-columns: 1fr;
+  }
+
+  .bsd-home .bsd-home__grid {
+    flex-direction: column;
+    align-items: center;
+    perspective: 700px;
+  }
+
+  .bsd-home .bsd-home__card,
+  .bsd-home .bsd-home__card:nth-child(2) {
+    width: min(18rem, 100%);
+    max-width: 100%;
+    margin: 0.35rem 0 0;
   }
 
   .bsd-home .bsd-home__hero-copy {
@@ -541,7 +637,7 @@
   }
 
   .bsd-home .bsd-home__topbar {
-    padding: 0.5rem 0.9rem;
+    padding: 0 0.9rem;
   }
 
   .bsd-home .bsd-home__crumb {
@@ -550,6 +646,16 @@
 
   .bsd-home .bsd-home__topnav a {
     padding: 0.3rem 0.5rem;
+  }
+}
+
+@media (max-width: 782px) {
+  body.admin-bar .bsd-home__topbar {
+    top: 46px;
+  }
+
+  body.admin-bar .bsd-home [id] {
+    scroll-margin-top: calc(var(--bsd-topbar-h) + 46px + 0.75rem);
   }
 }
 
@@ -570,16 +676,27 @@
     transition: none !important;
   }
 
+  .bsd-home .bsd-home__card,
   .bsd-home.bsd-home--js .bsd-home__card,
+  .bsd-home.bsd-home--js .bsd-home__card.is-visible,
+  .bsd-home .bsd-home__card:hover,
+  .bsd-home.bsd-home--js .bsd-home__card.is-visible:hover {
+    transform: none;
+    filter: drop-shadow(0 8px 0 #8a5a14);
+  }
+
+  .bsd-home.bsd-home--js .bsd-home__demo,
+  .bsd-home.bsd-home--js .bsd-home__hive,
+  .bsd-home.bsd-home--js .bsd-home__card {
+    opacity: 1;
+  }
+
   .bsd-home.bsd-home--js .bsd-home__demo,
   .bsd-home.bsd-home--js .bsd-home__hive {
-    opacity: 1;
     transform: none;
   }
 
-  .bsd-home .bsd-home__btn:hover,
-  .bsd-home .bsd-home__card:hover,
-  .bsd-home.bsd-home--js .bsd-home__card.is-visible:hover {
+  .bsd-home .bsd-home__btn:hover {
     transform: none;
   }
 }
