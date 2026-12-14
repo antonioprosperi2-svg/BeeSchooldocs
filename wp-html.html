@@ -35,9 +35,9 @@
 
     box-sizing: border-box;
     padding-top: calc(var(--bsd-topbar-h) + 2rem);
+    padding-bottom: 5.5rem;
     position: relative;
     isolation: isolate;
-    overflow-x: hidden;
     color: var(--bsd-cream);
     font-family: var(--bsd-font);
     font-size: 1.0625rem;
@@ -170,8 +170,10 @@
   /* ---------- Layout ---------- */
   .bsd-html .bsd-html__section {
     max-width: var(--bsd-max);
+    min-width: 0;
     margin: 0 auto;
     padding: 0.5rem 1.25rem 2rem;
+    overflow-x: clip;
   }
 
   .bsd-html .bsd-html__eyebrow {
@@ -201,6 +203,9 @@
   }
 
   .bsd-html .bsd-html__hero {
+    position: relative;
+    max-width: 100%;
+    overflow-x: clip;
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: 2rem;
@@ -304,6 +309,8 @@
 
   /* ---------- Example cards ---------- */
   .bsd-html .bsd-html__example {
+    max-width: 100%;
+    min-width: 0;
     margin-top: 1.15rem;
     background: var(--bsd-panel);
     border: 1px solid rgba(201, 138, 34, 0.45);
@@ -328,6 +335,13 @@
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: 0.85rem;
     margin-top: 0.9rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .bsd-html .bsd-html__cols div {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .bsd-html .bsd-html__example .bsd-html__col-label {
@@ -346,9 +360,14 @@
   }
 
   .bsd-html .bsd-html__code {
+    display: block;
+    width: 100%;
+    max-width: 100%;
     margin: 0;
     padding: 0.85rem 0.95rem;
+    box-sizing: border-box;
     overflow-x: auto;
+    white-space: pre;
     border-radius: 12px;
     background: var(--bsd-code);
     color: var(--bsd-code-text);
@@ -358,6 +377,9 @@
   }
 
   .bsd-html .bsd-html__preview {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     padding: 0.9rem 1rem;
     border: 2px solid var(--bsd-line);
     border-radius: 12px;
@@ -530,7 +552,57 @@
     padding-bottom: 3rem;
   }
 
+  .bsd-html .bsd-html__sky {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .bsd-html .bsd-html__hero-copy,
+  .bsd-html .bsd-html__mascot-wrap {
+    position: relative;
+    z-index: 1;
+  }
+
+  .bsd-html .bsd-html__ladybug {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+    animation: bsd-html-ladybug 34s linear infinite;
+  }
+
+  .bsd-html .bsd-html__ladybug--1 { top: 22%; left: 0; animation-duration: 34s; animation-delay: -5s; }
+  .bsd-html .bsd-html__ladybug--2 { top: 68%; left: 0; animation-duration: 42s; animation-delay: -18s; }
+  .bsd-html .bsd-html__ladybug--3 { top: 8%; left: 0; animation-duration: 38s; animation-delay: -27s; }
+
+  .bsd-html .bsd-html__totop {
+    position: fixed;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: var(--bsd-honey);
+    box-shadow: 0 3px 0 var(--bsd-cell-edge);
+    text-decoration: none;
+  }
+
   /* ---------- Motion ---------- */
+  @keyframes bsd-html-ladybug {
+    0% { transform: translate(-22vw, 18px) rotate(-14deg); }
+    18% { transform: translate(8vw, -26px) rotate(18deg); }
+    36% { transform: translate(32vw, 24px) rotate(-10deg); }
+    54% { transform: translate(55vw, -20px) rotate(16deg); }
+    72% { transform: translate(78vw, 30px) rotate(-18deg); }
+    100% { transform: translate(118vw, -10px) rotate(8deg); }
+  }
+
   @keyframes bsd-html-float {
 
     0%,
@@ -557,11 +629,30 @@
       perspective: 700px;
     }
 
+    .bsd-html .bsd-html__section {
+      padding-left: 0.7rem;
+      padding-right: 0.7rem;
+    }
+
+    .bsd-html .bsd-html__example {
+      padding: 0.7rem 0.55rem 0.75rem;
+    }
+
+    .bsd-html .bsd-html__code,
+    .bsd-html .bsd-html__preview {
+      min-height: 0;
+    }
+
     .bsd-html .bsd-html__step,
     .bsd-html .bsd-html__step:nth-child(2) {
-      width: min(18rem, 100%);
+      width: min(16rem, calc(100% - 0.75rem));
       max-width: 100%;
       margin: 0.35rem 0 0;
+    }
+
+    .bsd-html .bsd-html__ladybug--2,
+    .bsd-html .bsd-html__ladybug--3 {
+      display: none;
     }
 
     .bsd-html .bsd-html__hero-copy {
@@ -616,6 +707,11 @@
       animation: none;
     }
 
+    .bsd-html .bsd-html__ladybug {
+      animation: none;
+      display: none;
+    }
+
     .bsd-html .bsd-html__copy,
     .bsd-html .bsd-html__btn,
     .bsd-html .bsd-html__step,
@@ -664,6 +760,47 @@
 
   <section class="bsd-html__section" aria-labelledby="bsd-html-title">
     <div class="bsd-html__hero">
+      <div class="bsd-html__sky" aria-hidden="true">
+        <span class="bsd-html__ladybug bsd-html__ladybug--1">
+          <svg viewBox="0 0 48 40" width="34" height="28" focusable="false">
+            <circle cx="11" cy="21" r="6" fill="#1a1a1a" />
+            <path d="M8 16 Q3 9 6 6" fill="none" stroke="#1a1a1a" stroke-width="1.2" />
+            <path d="M13 16 Q18 9 15 6" fill="none" stroke="#1a1a1a" stroke-width="1.2" />
+            <ellipse cx="28" cy="21" rx="14" ry="11" fill="#d62828" />
+            <path d="M28 11 L28 32" fill="none" stroke="#1a1a1a" stroke-width="1" />
+            <circle cx="22" cy="17" r="2" fill="#1a1a1a" />
+            <circle cx="34" cy="17" r="2" fill="#1a1a1a" />
+            <circle cx="22" cy="25" r="2" fill="#1a1a1a" />
+            <circle cx="34" cy="25" r="2" fill="#1a1a1a" />
+          </svg>
+        </span>
+        <span class="bsd-html__ladybug bsd-html__ladybug--2">
+          <svg viewBox="0 0 48 40" width="28" height="24" focusable="false">
+            <circle cx="11" cy="21" r="6" fill="#1a1a1a" />
+            <path d="M8 16 Q3 9 6 6" fill="none" stroke="#1a1a1a" stroke-width="1.2" />
+            <path d="M13 16 Q18 9 15 6" fill="none" stroke="#1a1a1a" stroke-width="1.2" />
+            <ellipse cx="28" cy="21" rx="14" ry="11" fill="#d62828" />
+            <path d="M28 11 L28 32" fill="none" stroke="#1a1a1a" stroke-width="1" />
+            <circle cx="22" cy="17" r="2" fill="#1a1a1a" />
+            <circle cx="34" cy="17" r="2" fill="#1a1a1a" />
+            <circle cx="22" cy="25" r="2" fill="#1a1a1a" />
+            <circle cx="34" cy="25" r="2" fill="#1a1a1a" />
+          </svg>
+        </span>
+        <span class="bsd-html__ladybug bsd-html__ladybug--3">
+          <svg viewBox="0 0 48 40" width="22" height="18" focusable="false">
+            <circle cx="11" cy="21" r="6" fill="#1a1a1a" />
+            <path d="M8 16 Q3 9 6 6" fill="none" stroke="#1a1a1a" stroke-width="1.2" />
+            <path d="M13 16 Q18 9 15 6" fill="none" stroke="#1a1a1a" stroke-width="1.2" />
+            <ellipse cx="28" cy="21" rx="14" ry="11" fill="#d62828" />
+            <path d="M28 11 L28 32" fill="none" stroke="#1a1a1a" stroke-width="1" />
+            <circle cx="22" cy="17" r="2" fill="#1a1a1a" />
+            <circle cx="34" cy="17" r="2" fill="#1a1a1a" />
+            <circle cx="22" cy="25" r="2" fill="#1a1a1a" />
+            <circle cx="34" cy="25" r="2" fill="#1a1a1a" />
+          </svg>
+        </span>
+      </div>
       <div class="bsd-html__hero-copy">
         <p class="bsd-html__eyebrow">HTML</p>
         <h1 id="bsd-html-title" class="bsd-html__title">HTML, the skeleton</h1>
@@ -964,6 +1101,12 @@
       <span class="bsd-html__soon">CSS — coming soon</span>
     </div>
   </section>
+
+  <a class="bsd-html__totop" href="#bsd-html-title" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+      <path d="M6 14 L12 8 L18 14" fill="none" stroke="#3b2814" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </a>
 
 </div>
 <script>

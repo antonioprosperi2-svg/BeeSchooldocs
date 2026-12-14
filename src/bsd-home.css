@@ -34,9 +34,9 @@
 
   box-sizing: border-box;
   padding-top: calc(var(--bsd-topbar-h) + 2rem);
+  padding-bottom: 5.5rem;
   position: relative;
   isolation: isolate;
-  overflow-x: hidden;
   color: var(--bsd-cream);
   font-family: var(--bsd-font);
   font-size: 1.0625rem;
@@ -181,7 +181,9 @@ body.admin-bar .bsd-home [id] {
 /* ---------- Hero ---------- */
 .bsd-home .bsd-home__hero {
   position: relative;
+  max-width: 100%;
   padding: 0.5rem 1.25rem 1.5rem;
+  overflow-x: clip;
 }
 
 .bsd-home .bsd-home__sky {
@@ -201,6 +203,17 @@ body.admin-bar .bsd-home [id] {
 .bsd-home .bsd-home__bee--1 { top: 12%; left: 0; animation-duration: 20s; }
 .bsd-home .bsd-home__bee--2 { top: 48%; left: 0; animation-duration: 26s; animation-delay: -8s; }
 .bsd-home .bsd-home__bee--3 { top: 72%; left: 0; animation-duration: 18s; animation-delay: -14s; }
+
+.bsd-home .bsd-home__ladybug {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  animation: bsd-home-ladybug 34s linear infinite;
+}
+
+.bsd-home .bsd-home__ladybug--1 { top: 30%; left: 0; animation-duration: 34s; animation-delay: -4s; }
+.bsd-home .bsd-home__ladybug--2 { top: 58%; left: 0; animation-duration: 42s; animation-delay: -16s; }
+.bsd-home .bsd-home__ladybug--3 { top: 6%; left: 0; animation-duration: 38s; animation-delay: -26s; }
 
 .bsd-home .bsd-home__wing {
   transform-box: fill-box;
@@ -326,8 +339,10 @@ body.admin-bar .bsd-home [id] {
 /* ---------- Sections and honeycomb cells ---------- */
 .bsd-home .bsd-home__section {
   max-width: var(--bsd-max);
+  min-width: 0;
   margin: 0 auto;
   padding: 1.75rem 1.25rem 2.25rem;
+  overflow-x: clip;
 }
 
 .bsd-home .bsd-home__h2 {
@@ -467,6 +482,9 @@ body.admin-bar .bsd-home [id] {
 .bsd-home .bsd-home__code {
   position: relative;
   min-height: 6.25rem;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
   background: var(--bsd-code);
   color: var(--bsd-code-text);
   border: 2px solid var(--bsd-honey);
@@ -546,7 +564,7 @@ body.admin-bar .bsd-home [id] {
   font-weight: 800;
   font-size: 1.15rem;
   line-height: 1.5;
-  color: var(--bsd-fix);
+  color: #a8e07f;
   opacity: 0;
 }
 
@@ -575,6 +593,22 @@ body.admin-bar .bsd-home [id] {
   color: var(--bsd-cream);
 }
 
+.bsd-home .bsd-home__totop {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--bsd-honey);
+  box-shadow: 0 3px 0 var(--bsd-cell-edge);
+  text-decoration: none;
+}
+
 /* ---------- Motion ---------- */
 @keyframes bsd-home-float {
   0%, 100% { transform: translateY(0); }
@@ -586,6 +620,15 @@ body.admin-bar .bsd-home [id] {
   35% { transform: translate(40vw, -16px) rotate(10deg); }
   70% { transform: translate(80vw, 10px) rotate(-6deg); }
   100% { transform: translate(115vw, -6px) rotate(8deg); }
+}
+
+@keyframes bsd-home-ladybug {
+  0% { transform: translate(-22vw, 18px) rotate(-14deg); }
+  18% { transform: translate(8vw, -26px) rotate(18deg); }
+  36% { transform: translate(32vw, 24px) rotate(-10deg); }
+  54% { transform: translate(55vw, -20px) rotate(16deg); }
+  72% { transform: translate(78vw, 30px) rotate(-18deg); }
+  100% { transform: translate(118vw, -10px) rotate(8deg); }
 }
 
 @keyframes bsd-home-wing {
@@ -618,11 +661,22 @@ body.admin-bar .bsd-home [id] {
     perspective: 700px;
   }
 
+  .bsd-home .bsd-home__section,
+  .bsd-home .bsd-home__hero {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
+
   .bsd-home .bsd-home__card,
   .bsd-home .bsd-home__card:nth-child(2) {
-    width: min(18rem, 100%);
+    width: min(16rem, calc(100% - 0.75rem));
     max-width: 100%;
     margin: 0.35rem 0 0;
+  }
+
+  .bsd-home .bsd-home__ladybug--2,
+  .bsd-home .bsd-home__ladybug--3 {
+    display: none;
   }
 
   .bsd-home .bsd-home__hero-copy {
@@ -672,6 +726,11 @@ body.admin-bar .bsd-home [id] {
   .bsd-home .bsd-home__wing,
   .bsd-home .bsd-home__cursor {
     animation: none !important;
+  }
+
+  .bsd-home .bsd-home__ladybug {
+    animation: none !important;
+    display: none;
   }
 
   .bsd-home .bsd-home__card,
