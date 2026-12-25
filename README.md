@@ -1,3 +1,5 @@
+<img width="1024" height="1024" alt="d88603a03fff3320349974cf227f86a144f7f40ed485b660747a88e8294d7a01" src="https://github.com/user-attachments/assets/ed1451dd-c6e6-4849-bceb-36daacfa9242" />
+
 [🇮🇹 Italiano](README.it.md)
 
 # 🐝 BeeSchool Docs
