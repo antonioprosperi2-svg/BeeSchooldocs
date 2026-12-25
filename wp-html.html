@@ -573,9 +573,26 @@
     animation: bsd-html-ladybug 34s linear infinite;
   }
 
-  .bsd-html .bsd-html__ladybug--1 { top: 22%; left: 0; animation-duration: 34s; animation-delay: -5s; }
-  .bsd-html .bsd-html__ladybug--2 { top: 68%; left: 0; animation-duration: 42s; animation-delay: -18s; }
-  .bsd-html .bsd-html__ladybug--3 { top: 8%; left: 0; animation-duration: 38s; animation-delay: -27s; }
+  .bsd-html .bsd-html__ladybug--1 {
+    top: 22%;
+    left: 0;
+    animation-duration: 34s;
+    animation-delay: -5s;
+  }
+
+  .bsd-html .bsd-html__ladybug--2 {
+    top: 68%;
+    left: 0;
+    animation-duration: 42s;
+    animation-delay: -18s;
+  }
+
+  .bsd-html .bsd-html__ladybug--3 {
+    top: 8%;
+    left: 0;
+    animation-duration: 38s;
+    animation-delay: -27s;
+  }
 
   .bsd-html .bsd-html__totop {
     position: fixed;
@@ -595,12 +612,29 @@
 
   /* ---------- Motion ---------- */
   @keyframes bsd-html-ladybug {
-    0% { transform: translate(-22vw, 18px) rotate(-14deg); }
-    18% { transform: translate(8vw, -26px) rotate(18deg); }
-    36% { transform: translate(32vw, 24px) rotate(-10deg); }
-    54% { transform: translate(55vw, -20px) rotate(16deg); }
-    72% { transform: translate(78vw, 30px) rotate(-18deg); }
-    100% { transform: translate(118vw, -10px) rotate(8deg); }
+    0% {
+      transform: translate(-22vw, 18px) rotate(-14deg);
+    }
+
+    18% {
+      transform: translate(8vw, -26px) rotate(18deg);
+    }
+
+    36% {
+      transform: translate(32vw, 24px) rotate(-10deg);
+    }
+
+    54% {
+      transform: translate(55vw, -20px) rotate(16deg);
+    }
+
+    72% {
+      transform: translate(78vw, 30px) rotate(-18deg);
+    }
+
+    100% {
+      transform: translate(118vw, -10px) rotate(8deg);
+    }
   }
 
   @keyframes bsd-html-float {
@@ -672,12 +706,36 @@
       width: min(100%, 16.5rem);
     }
 
+    .bsd-html {
+      --bsd-topbar-h: 5.75rem;
+    }
+
     .bsd-html .bsd-html__topbar {
-      padding: 0 0.9rem;
+      height: auto;
+      min-height: var(--bsd-topbar-h);
+      padding: 0.4rem 0.7rem;
+    }
+
+    .bsd-html .bsd-html__topbar-inner {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.2rem 0.6rem;
+    }
+
+    .bsd-html .bsd-html__brand {
+      flex: none;
+      justify-content: center;
     }
 
     .bsd-html .bsd-html__crumb {
       display: none;
+    }
+
+    .bsd-html .bsd-html__topnav {
+      flex: 1 1 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+      white-space: normal;
     }
 
     .bsd-html .bsd-html__topnav a {
@@ -686,14 +744,14 @@
   }
 
   @media (max-width: 782px) {
-  body.admin-bar .bsd-html__topbar {
-    top: 46px;
-  }
+    body.admin-bar .bsd-html__topbar {
+      top: 46px;
+    }
 
-  body.admin-bar .bsd-html [id] {
-    scroll-margin-top: calc(var(--bsd-topbar-h) + 46px + 0.75rem);
+    body.admin-bar .bsd-html [id] {
+      scroll-margin-top: calc(var(--bsd-topbar-h) + 46px + 0.75rem);
+    }
   }
-}
 
   @media (hover: hover) and (pointer: fine) {
     .bsd-html .bsd-html__step:hover {
@@ -751,6 +809,8 @@
         <span class="bsd-html__crumb">docs / HTML</span>
       </div>
       <nav class="bsd-html__topnav" aria-label="BeeSchool links">
+        <a href="https://beeenginejs.com/beeschool/welcome/">Home</a>
+        <a href="https://beeenginejs.com/beeschool/css/">CSS</a>
         <a href="https://antonioprosperi2-svg.github.io/BeeSchool/" target="_blank"
           rel="noopener noreferrer">Lessons</a>
         <a href="https://github.com/antonioprosperi2-svg/BeeSchool" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -1098,13 +1158,14 @@
     <div class="bsd-html__next">
       <a class="bsd-html__btn" href="https://antonioprosperi2-svg.github.io/BeeSchool/lessons/html/" target="_blank"
         rel="noopener noreferrer">Open the HTML lesson</a>
-      <span class="bsd-html__soon">CSS — coming soon</span>
+      <a class="bsd-html__btn" href="https://beeenginejs.com/beeschool/css/">Next: CSS</a>
     </div>
   </section>
 
   <a class="bsd-html__totop" href="#bsd-html-title" aria-label="Back to top">
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-      <path d="M6 14 L12 8 L18 14" fill="none" stroke="#3b2814" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M6 14 L12 8 L18 14" fill="none" stroke="#3b2814" stroke-width="2.4" stroke-linecap="round"
+        stroke-linejoin="round" />
     </svg>
   </a>
 

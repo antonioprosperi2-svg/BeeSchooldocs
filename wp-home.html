@@ -776,12 +776,36 @@
       width: min(100%, 16.5rem);
     }
 
+    .bsd-home {
+      --bsd-topbar-h: 5.75rem;
+    }
+
     .bsd-home .bsd-home__topbar {
-      padding: 0 0.9rem;
+      height: auto;
+      min-height: var(--bsd-topbar-h);
+      padding: 0.4rem 0.7rem;
+    }
+
+    .bsd-home .bsd-home__topbar-inner {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.2rem 0.6rem;
+    }
+
+    .bsd-home .bsd-home__brand {
+      flex: none;
+      justify-content: center;
     }
 
     .bsd-home .bsd-home__crumb {
       display: none;
+    }
+
+    .bsd-home .bsd-home__topnav {
+      flex: 1 1 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+      white-space: normal;
     }
 
     .bsd-home .bsd-home__topnav a {
@@ -868,6 +892,8 @@
         <span class="bsd-home__crumb">docs / Welcome</span>
       </div>
       <nav class="bsd-home__topnav" aria-label="BeeSchool links">
+        <a href="https://beeenginejs.com/beeschool/html/">HTML</a>
+        <a href="https://beeenginejs.com/beeschool/css/">CSS</a>
         <a href="https://antonioprosperi2-svg.github.io/BeeSchool/" target="_blank"
           rel="noopener noreferrer">Lessons</a>
         <a href="https://github.com/antonioprosperi2-svg/BeeSchool" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -1009,22 +1035,25 @@
   <section class="bsd-home__section" aria-labelledby="bsd-learn-title">
     <h2 id="bsd-learn-title" class="bsd-home__h2">What you’ll learn</h2>
     <div class="bsd-home__grid">
-      <a class="bsd-home__card bsd-home__card--html" href="/beeschool/html/">
+      <article class="bsd-home__card bsd-home__card--html">
         <p class="bsd-home__lang">HTML</p>
         <h3 class="bsd-home__h3">the skeleton</h3>
         <p>HTML is the skeleton of every page: headings, buttons, lists, and structure.</p>
-      </a>
+        <p style="margin-top: 14px;"><a class="bsd-home__btn bsd-home__btn--ghost"
+            href="https://beeenginejs.com/beeschool/html/">Open HTML docs</a></p>
+      </article>
       <article class="bsd-home__card bsd-home__card--css">
         <p class="bsd-home__lang">CSS</p>
         <h3 class="bsd-home__h3">the colors and layout</h3>
         <p>CSS paints the page: colors, spacing, and how everything sits together.</p>
-        <p class="bsd-home__soon">coming soon</p>
+        <p style="margin-top: 14px;"><a class="bsd-home__btn bsd-home__btn--ghost"
+            href="https://beeenginejs.com/beeschool/css/">Open CSS docs</a></p>
       </article>
       <article class="bsd-home__card bsd-home__card--js">
         <p class="bsd-home__lang">JavaScript</p>
         <h3 class="bsd-home__h3">the engine</h3>
         <p>JavaScript is the engine: it makes buttons click, text move, and pages come alive.</p>
-        <p class="bsd-home__soon">coming soon</p>
+        <p style="margin-top: 14px; opacity: 0.75;">Coming soon</p>
       </article>
     </div>
   </section>
