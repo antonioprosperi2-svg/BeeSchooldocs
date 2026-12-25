@@ -1,4 +1,4 @@
-<img width="1024" height="1024" alt="d88603a03fff3320349974cf227f86a144f7f40ed485b660747a88e8294d7a01" src="https://github.com/user-attachments/assets/9af5a460-5642-434d-8f3f-5e06ba5d2faf" />
+![school](https://beeenginejs.com/wp-content/uploads/2026/12/beeschool-css-512x512-1.webp)
 
 [🇬🇧 English](README.md)
 
